@@ -6,7 +6,8 @@ command -v apt-get >/dev/null || die "Script này chỉ hỗ trợ Ubuntu/Debian
 SUDO=""; [[ $EUID -eq 0 ]] || SUDO="sudo"
 
 PKGS=(iproute2 iputils-ping iputils-tracepath traceroute mtr-tiny ethtool
-      tcpdump tshark iperf3 iperf dnsutils bridge-utils jq git python3)
+      tcpdump tshark iperf3 iperf dnsutils bridge-utils jq git python3
+      nftables conntrack dnsmasq-base radvd ipcalc)
 
 log "Cài: ${PKGS[*]}"
 $SUDO apt-get update

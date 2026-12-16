@@ -6,21 +6,21 @@
 
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
-| [4.1](lessons/4.1-number-systems-bitwise-logic.md) | Number systems & Bitwise logic | khung |
-| [4.2](lessons/4.2-ipv4-addressing.md) | IPv4 addressing | khung |
-| [4.3](lessons/4.3-subnetting-ip-planning.md) | Subnetting & IP Planning | khung |
-| [4.4](lessons/4.4-ipv6-architecture.md) | IPv6 Architecture | khung |
-| [4.5](lessons/4.5-network-address-translation-nat.md) | Network Address Translation (NAT) | khung |
+| [4.1](lessons/4.1-number-systems-bitwise-logic.md) | Number systems & Bitwise logic | đã viết |
+| [4.2](lessons/4.2-ipv4-addressing.md) | IPv4 addressing | đã viết |
+| [4.3](lessons/4.3-subnetting-ip-planning.md) | Subnetting & IP Planning | đã viết |
+| [4.4](lessons/4.4-ipv6-architecture.md) | IPv6 Architecture | đã viết |
+| [4.5](lessons/4.5-network-address-translation-nat.md) | Network Address Translation (NAT) | đã viết |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-04-01](labs/LAB-04-01.md) | Tính tay VLSM và route summary cho 5 bài toán chia mạng khác nhau, sau đó đối chiếu bằng công cụ CLI (`ipcalc` / Python `ipaddress`). | khung |
-| [LAB-04-02](labs/LAB-04-02.md) | Thiết kế bảng quy hoạch IP Dual-Stack (IPv4 + IPv6 ULA/GUA) hoàn chỉnh cho doanh nghiệp 500 thiết bị gồm 6 vùng chức năng và 2 chi nhánh, đảm bảo mỗi chi nhánh gom được thành 1 prefix tổng hợp duy nhất. | khung |
-| [LAB-04-03](labs/LAB-04-03.md) | Cấu hình cấp phát IPv4 theo từng VLAN bằng DHCP tích hợp sẵn trên router/firewall lab (triển khai DHCP server độc lập và DHCP Relay trên Linux sẽ học sâu ở `M07`). | khung |
-| [LAB-04-04](labs/LAB-04-04.md) | Triển khai mạng Dual-Stack với IPv6 RA/SLAAC; bắt gói ICMPv6 để quan sát trọn vẹn quá trình DAD và nhận prefix từ bản tin RA. | khung |
-| [LAB-04-05](labs/LAB-04-05.md) | Cấu hình SNAT (ra Internet giả lập) và DNAT (port forwarding vào web server nội bộ), kiểm tra bảng state/conntrack trên router/firewall. | khung |
+| [LAB-04-01](labs/LAB-04-01.md) | Tính tay VLSM và route summary cho 5 bài toán chia mạng khác nhau, sau đó đối chiếu bằng công cụ CLI (`ipcalc` / Python `ipaddress`). | đã viết |
+| [LAB-04-02](labs/LAB-04-02.md) | Thiết kế bảng quy hoạch IP Dual-Stack (IPv4 + IPv6 ULA/GUA) hoàn chỉnh cho doanh nghiệp 500 thiết bị gồm 6 vùng chức năng và 2 chi nhánh, đảm bảo mỗi chi nhánh gom được thành 1 prefix tổng hợp duy nhất. | đã viết |
+| [LAB-04-03](labs/LAB-04-03.md) | Cấu hình cấp phát IPv4 theo từng VLAN bằng DHCP tích hợp sẵn trên router/firewall lab (triển khai DHCP server độc lập và DHCP Relay trên Linux sẽ học sâu ở `M07`). | đã viết |
+| [LAB-04-04](labs/LAB-04-04.md) | Triển khai mạng Dual-Stack với IPv6 RA/SLAAC; bắt gói ICMPv6 để quan sát trọn vẹn quá trình DAD và nhận prefix từ bản tin RA. | đã viết |
+| [LAB-04-05](labs/LAB-04-05.md) | Cấu hình SNAT (ra Internet giả lập) và DNAT (port forwarding vào web server nội bộ), kiểm tra bảng state/conntrack trên router/firewall. | đã viết |
 
 ## Đề cương (trích giáo trình)
 

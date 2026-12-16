@@ -13,6 +13,7 @@ M0 = ROOT / "00-lab-tooling" / "implementations"
 M1 = ROOT / "01-network-fundamentals" / "implementations"
 M2 = ROOT / "02-osi-tcpip" / "implementations"
 M3 = ROOT / "03-switching-vlan" / "implementations"
+M4 = ROOT / "04-ip-addressing" / "implementations"
 
 # (mô tả, tệp test, các thư mục thêm vào PYTHONPATH)
 CASES = [
@@ -36,6 +37,11 @@ CASES = [
     ("LAB-03-04 (lời giải tham khảo)", M3 / "lab-03-04/test_stp.py", [M3 / "reference/lab-03-04"]),
     ("LAB-03-05 (lời giải tham khảo)", M3 / "lab-03-05/test_lagsim.py", [M3 / "reference/lab-03-05"]),
     ("LAB-03-07 (lời giải tham khảo)", M3 / "lab-03-07/test_snoop.py", [M3 / "reference/lab-03-07"]),
+    ("LAB-04-01 (lời giải tham khảo)", M4 / "lab-04-01/test_vlsm.py", [M4 / "reference/lab-04-01"]),
+    ("LAB-04-02 (lời giải tham khảo)", M4 / "lab-04-02/test_plancheck.py", [M4 / "reference/lab-04-02"]),
+    ("LAB-04-03 (lời giải tham khảo)", M4 / "lab-04-03/test_dhcpmsg.py", [M4 / "reference/lab-04-03"]),
+    ("LAB-04-04 (lời giải tham khảo)", M4 / "lab-04-04/test_slaac.py", [M4 / "reference/lab-04-04"]),
+    ("LAB-04-05 (lời giải tham khảo)", M4 / "lab-04-05/test_napt.py", [M4 / "reference/lab-04-05"]),
 ]
 
 
