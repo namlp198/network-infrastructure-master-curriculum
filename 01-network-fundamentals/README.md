@@ -6,20 +6,20 @@
 
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
-| [1.1](lessons/1.1-network-concepts.md) | Network concepts | khung |
-| [1.2](lessons/1.2-network-devices.md) | Network devices | khung |
-| [1.3](lessons/1.3-physical-transmission.md) | Physical transmission | khung |
-| [1.4](lessons/1.4-performance-fundamentals.md) | Performance fundamentals | khung |
+| [1.1](lessons/1.1-network-concepts.md) | Network concepts | đã viết |
+| [1.2](lessons/1.2-network-devices.md) | Network devices | đã viết |
+| [1.3](lessons/1.3-physical-transmission.md) | Physical transmission | đã viết |
+| [1.4](lessons/1.4-performance-fundamentals.md) | Performance fundamentals | đã viết |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-01-01](labs/LAB-01-01.md) | Kết nối LAN vật lý (hoặc lab ảo hóa nối card thật) giữa hai máy qua switch; kiểm tra link speed, duplex và auto-negotiation bằng `ethtool`. | khung |
-| [LAB-01-02](labs/LAB-01-02.md) | Dùng `ping` với các kích thước gói khác nhau để quan sát sự thay đổi RTT theo serialization delay. | khung |
-| [LAB-01-03](labs/LAB-01-03.md) | Dùng `iperf3` đo TCP throughput tối đa, tính tỉ lệ goodput so với tốc độ link vật lý (trừ overhead Ethernet/IP/TCP). | khung |
-| [LAB-01-04](labs/LAB-01-04.md) | Đo UDP jitter và loss ở các mức băng thông dưới ngưỡng và vượt ngưỡng link. | khung |
-| [LAB-01-05](labs/LAB-01-05.md) | Bắt và đối chiếu cấu trúc Ethernet frame trên dây với kết quả đo khi chuyển một đầu sang kết nối Wi-Fi. | khung |
+| [LAB-01-01](labs/LAB-01-01.md) | Kết nối LAN vật lý (hoặc lab ảo hóa nối card thật) giữa hai máy qua switch; kiểm tra link speed, duplex và auto-negotiation bằng `ethtool`. | đã viết |
+| [LAB-01-02](labs/LAB-01-02.md) | Dùng `ping` với các kích thước gói khác nhau để quan sát sự thay đổi RTT theo serialization delay. | đã viết |
+| [LAB-01-03](labs/LAB-01-03.md) | Dùng `iperf3` đo TCP throughput tối đa, tính tỉ lệ goodput so với tốc độ link vật lý (trừ overhead Ethernet/IP/TCP). | đã viết |
+| [LAB-01-04](labs/LAB-01-04.md) | Đo UDP jitter và loss ở các mức băng thông dưới ngưỡng và vượt ngưỡng link. | đã viết |
+| [LAB-01-05](labs/LAB-01-05.md) | Bắt và đối chiếu cấu trúc Ethernet frame trên dây với kết quả đo khi chuyển một đầu sang kết nối Wi-Fi. | đã viết |
 
 ## Đề cương (trích giáo trình)
 

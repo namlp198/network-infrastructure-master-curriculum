@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 M0 = ROOT / "00-lab-tooling" / "implementations"
+M1 = ROOT / "01-network-fundamentals" / "implementations"
 
 # (mô tả, tệp test, các thư mục thêm vào PYTHONPATH)
 CASES = [
@@ -18,6 +19,10 @@ CASES = [
     ("LAB-00-02 (lời giải tham khảo)", M0 / "lab-00-02/test_l2parse.py", [M0 / "reference/lab-00-02", M0 / "common"]),
     ("LAB-00-03 (bộ chấm đáp án)", M0 / "lab-00-03/test_check_answers.py", [M0 / "common"]),
     ("LAB-00-04 (lời giải tham khảo)", M0 / "lab-00-04/test_iperf_report.py", [M0 / "reference/lab-00-04"]),
+    ("LAB-01-01 (lời giải tham khảo)", M1 / "lab-01-01/test_linkinfo.py", [M1 / "reference/lab-01-01"]),
+    ("LAB-01-02 (lời giải tham khảo)", M1 / "lab-01-02/test_pingfit.py", [M1 / "reference/lab-01-02"]),
+    ("LAB-01-03 (lời giải tham khảo)", M1 / "lab-01-03/test_goodput.py", [M1 / "reference/lab-01-03"]),
+    ("LAB-01-04 (lời giải tham khảo)", M1 / "lab-01-04/test_udpstats.py", [M1 / "reference/lab-01-04"]),
 ]
 
 

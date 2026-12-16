@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 1.2.1 — 2026-12-16
+- M01 viết đầy đủ: 4 bài học, 5 lab, mã nền (`topo2.sh`, `udp_probe.py`), test và lời giải tham khảo.
+
 ## 1.2 — 2026-12-16
 Nâng CURRICULUM.md từ v1.1 lên v1.2: 40 tuần; bài 0.2 "IP khởi động"; hồ sơ lab hai cấp; PKI/mTLS, Cloud/Hybrid, QUIC, Multi-WAN cho robot; capstone chọn 1 trong 5.
 
