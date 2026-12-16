@@ -15,77 +15,70 @@
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-01-01](labs/LAB-01-01.md) | Dựng LAN đơn giản giữa hai máy tính qua switch. | khung |
-| [LAB-01-02](labs/LAB-01-02.md) | Kiểm tra tốc độ link và duplex. | khung |
-| [LAB-01-03](labs/LAB-01-03.md) | Dùng `ping` kiểm tra kết nối. | khung |
-| [LAB-01-04](labs/LAB-01-04.md) | Dùng `iperf3` đo TCP throughput và UDP jitter/loss. | khung |
-| [LAB-01-05](labs/LAB-01-05.md) | Quan sát Ethernet frame bằng Wireshark. | khung |
-| [LAB-01-06](labs/LAB-01-06.md) | So sánh kết quả giữa kết nối dây và Wi-Fi. | khung |
+| [LAB-01-01](labs/LAB-01-01.md) | Kết nối LAN vật lý (hoặc lab ảo hóa nối card thật) giữa hai máy qua switch; kiểm tra link speed, duplex và auto-negotiation bằng `ethtool`. | khung |
+| [LAB-01-02](labs/LAB-01-02.md) | Dùng `ping` với các kích thước gói khác nhau để quan sát sự thay đổi RTT theo serialization delay. | khung |
+| [LAB-01-03](labs/LAB-01-03.md) | Dùng `iperf3` đo TCP throughput tối đa, tính tỉ lệ goodput so với tốc độ link vật lý (trừ overhead Ethernet/IP/TCP). | khung |
+| [LAB-01-04](labs/LAB-01-04.md) | Đo UDP jitter và loss ở các mức băng thông dưới ngưỡng và vượt ngưỡng link. | khung |
+| [LAB-01-05](labs/LAB-01-05.md) | Bắt và đối chiếu cấu trúc Ethernet frame trên dây với kết quả đo khi chuyển một đầu sang kết nối Wi-Fi. | khung |
 
 ## Đề cương (trích giáo trình)
 
 
 ### Mục tiêu
 
-Hiểu mạng máy tính là gì, các thành phần cấu thành, cách thiết bị kết nối và những đại lượng dùng để đánh giá chất lượng truyền thông.
+Hiểu bản chất hệ thống truyền thông mạng, vai trò của từng thiết bị hạ tầng, đặc tính vật lý của cáp/quang/PoE và các đại lượng cốt lõi đánh giá chất lượng mạng.
 
 ### 1.1. Network concepts
 
 - Computer network và communication system.
-- LAN, WLAN, WAN, MAN, PAN.
-- Intranet, Extranet, Internet.
-- Client-server và peer-to-peer.
+- Phân loại theo phạm vi: LAN, WLAN, WAN, MAN, PAN.
+- Intranet, Extranet và Internet.
+- Mô hình giao tiếp: Client-Server và Peer-to-Peer.
 - Network node, host, endpoint.
-- Network topology: star, bus, ring, mesh, tree, hybrid.
-- Physical topology và logical topology.
-- Unicast, broadcast, multicast, anycast.
-- Connection-oriented và connectionless communication.
+- Hình thái kết nối (Topology): star, bus, ring, mesh, tree, hybrid; sự khác biệt giữa **physical topology** và **logical topology**.
+- Kiểu truyền tin: unicast, broadcast, multicast, anycast.
+- Giao tiếp hướng kết nối (connection-oriented) và không kết nối (connectionless).
 
 ### 1.2. Network devices
 
 - NIC / Network Interface Card.
-- Repeater, hub, bridge, switch.
-- Router, gateway, firewall.
-- Wireless Access Point và wireless controller.
+- Repeater, hub (lịch sử), bridge và Layer 2/Layer 3 switch.
+- Router, default gateway, firewall.
+- Wireless Access Point (AP) và Wireless LAN Controller (WLC).
 - Modem, media converter.
-- Load balancer.
+- Load balancer / Reverse proxy ở góc độ hạ tầng.
 - Network tap và packet broker.
 
 ### 1.3. Physical transmission
 
-- Copper Ethernet: twisted pair, UTP/STP.
-- Cat5e, Cat6, Cat6A và giới hạn truyền dẫn.
-- Fiber optic: single-mode và multi-mode.
-- SFP, SFP+, SFP28, QSFP.
-- Wavelength, connector, transceiver.
-- Electrical signal và optical signal.
-- EMI, grounding, shielding và cáp công nghiệp.
-- PoE (802.3af), PoE+ (802.3at), PoE++ (802.3bt): power budget, class, tổn hao trên cáp.
+- Cáp đồng xoắn đôi (Twisted pair): UTP vs STP/FTP; chuẩn Cat5e, Cat6, Cat6A và giới hạn khoảng cách/tần số.
+- Cáp quang (Fiber optic): Single-mode (OS2) và Multi-mode (OM3/OM4); suy hao và phản xạ.
+- Hệ sinh thái module quang: SFP (1G), SFP+ (10G), SFP28 (25G), QSFP+/QSFP28 (40G/100G), DAC/AOC.
+- Bước sóng (850 nm, 1310 nm, 1550 nm), đầu nối (LC, SC, MPO), phân biệt BiDi và sợi đôi.
+- Nhiễu điện từ (EMI), nối đất (grounding), bọc chống nhiễu (shielding) và chuẩn đầu nối công nghiệp (M12).
+- Cấp nguồn qua Ethernet: PoE (`802.3af`), PoE+ (`802.3at`), PoE++ (`802.3bt`) — thương lượng class (LLDP-MED / điện trở), tính tổng power budget của switch và sụt áp trên cáp dài.
 
 ### 1.4. Performance fundamentals
 
-- Bandwidth và throughput.
-- Goodput.
-- Latency và round-trip time.
-- Jitter.
-- Packet loss.
-- Availability và reliability.
-- Full duplex và half duplex.
-- Oversubscription.
-- Bottleneck và congestion.
+- Bandwidth (dung lượng danh nghĩa), Throughput (thông lượng thực) và Goodput (dữ liệu ứng dụng hữu ích).
+- Thành phần của độ trễ (Latency): serialization, propagation, queuing và processing delay; Round-Trip Time (RTT).
+- Jitter (biến thiên độ trễ) và tác động lên thoại/video/điều khiển thời gian thực.
+- Packet loss và hệ quả khác nhau lên TCP và UDP.
+- Availability, reliability, MTBF/MTTR.
+- Full duplex vs Half duplex; hiện tượng late collision khi lệch duplex.
+- Tỉ lệ oversubscription (uplink/access) và điểm nghẽn (bottleneck, congestion).
 
 ### Bài lab
 
-1. Dựng LAN đơn giản giữa hai máy tính qua switch.
-2. Kiểm tra tốc độ link và duplex.
-3. Dùng `ping` kiểm tra kết nối.
-4. Dùng `iperf3` đo TCP throughput và UDP jitter/loss.
-5. Quan sát Ethernet frame bằng Wireshark.
-6. So sánh kết quả giữa kết nối dây và Wi-Fi.
+1. Kết nối LAN vật lý (hoặc lab ảo hóa nối card thật) giữa hai máy qua switch; kiểm tra link speed, duplex và auto-negotiation bằng `ethtool`.
+2. Dùng `ping` với các kích thước gói khác nhau để quan sát sự thay đổi RTT theo serialization delay.
+3. Dùng `iperf3` đo TCP throughput tối đa, tính tỉ lệ goodput so với tốc độ link vật lý (trừ overhead Ethernet/IP/TCP).
+4. Đo UDP jitter và loss ở các mức băng thông dưới ngưỡng và vượt ngưỡng link.
+5. Bắt và đối chiếu cấu trúc Ethernet frame trên dây với kết quả đo khi chuyển một đầu sang kết nối Wi-Fi.
 
 ### Tiêu chí hoàn thành
 
-- Phân biệt được bandwidth, throughput, latency, jitter và packet loss.
-- Vẽ được topology vật lý và logic cho một LAN nhỏ.
-- Giải thích được vai trò của switch, router, AP và firewall.
-- Đọc được các thông số cơ bản của cáp và transceiver.
+- Phân biệt chính xác bandwidth, throughput, goodput, latency, jitter và packet loss bằng số liệu thực đo.
+- Vẽ được sơ đồ vật lý tách biệt rõ với sơ đồ logic cho một mạng LAN nhỏ.
+- Giải thích đúng ranh giới chức năng giữa switch, router, AP và firewall.
+- Đọc hiểu datasheet cơ bản của cáp, module SFP và tính được ngân sách nguồn PoE cho một tủ rack nhỏ.

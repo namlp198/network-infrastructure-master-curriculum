@@ -5,8 +5,10 @@ __pycache__/
 # Packet capture có thể chứa dữ liệu nhạy cảm: chỉ commit capture của lab cô lập, đặt trong hồ sơ lab
 *.pcap
 *.pcapng
-!lab-records/**/captures/*.pcap
-!lab-records/**/captures/*.pcapng
+!practice/**/*.pcap
+!practice/**/*.pcapng
+!portfolio/**/captures/*.pcap
+!portfolio/**/captures/*.pcapng
 
 # Khóa và bí mật (WireGuard, TLS, SSH)
 *.key

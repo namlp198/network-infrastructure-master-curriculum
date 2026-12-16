@@ -7,143 +7,102 @@
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
 | [5.1](lessons/5.1-routing-fundamentals.md) | Routing fundamentals | khung |
-| [5.2](lessons/5.2-dynamic-routing.md) | Dynamic routing | khung |
-| [5.3](lessons/5.3-bgp.md) | BGP | khung |
-| [5.4](lessons/5.4-redundancy-va-advanced-routing.md) | Redundancy và advanced routing | khung |
-| [5.5](lessons/5.5-ip-multicast.md) | IP Multicast | khung |
-| [5.6](lessons/5.6-qos-engineering.md) | QoS Engineering | khung |
+| [5.2](lessons/5.2-dynamic-routing-igp.md) | Dynamic routing — IGP | khung |
+| [5.3](lessons/5.3-bgp-ecmp-tunneling.md) | BGP, ECMP & Tunneling | khung |
+| [5.4](lessons/5.4-ip-multicast-routing.md) | IP Multicast Routing | khung |
+| [5.5](lessons/5.5-qos-engineering.md) | QoS Engineering | khung |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-05-01](labs/LAB-05-01.md) | Cấu hình static và default route (IPv4 và IPv6). | khung |
-| [LAB-05-02](labs/LAB-05-02.md) | Dựng topology 3 router và nhiều subnet (FRRouting trên Containerlab hoặc thiết bị thật). | khung |
-| [LAB-05-03](labs/LAB-05-03.md) | Cấu hình OSPFv2 và OSPFv3 single-area. | khung |
-| [LAB-05-04](labs/LAB-05-04.md) | Mở rộng OSPF multi-area. | khung |
-| [LAB-05-05](labs/LAB-05-05.md) | Quan sát neighbor state và routing table. | khung |
-| [LAB-05-06](labs/LAB-05-06.md) | Mô phỏng mất một đường truyền và đo thời gian hội tụ, có và không có BFD. | khung |
-| [LAB-05-07](labs/LAB-05-07.md) | Dựng eBGP lab giữa hai AS riêng trong môi trường mô phỏng. | khung |
-| [LAB-05-08](labs/LAB-05-08.md) | **[Elective]** Kiểm tra route filtering và route policy. | khung |
-| [LAB-05-09](labs/LAB-05-09.md) | Dựng PIM-SM trên FRRouting (`pimd`) giữa 2 subnet; gửi multicast từ subnet A và nhận ở subnet B. | khung |
-| [LAB-05-10](labs/LAB-05-10.md) | Phá RPF có chủ đích (route bất đối xứng) và chẩn đoán vì sao receiver không nhận được. | khung |
-| [LAB-05-11](labs/LAB-05-11.md) | Đánh dấu DSCP trên Linux (`nftables` hoặc `iptables -j DSCP`), kiểm tra bằng Wireshark. | khung |
-| [LAB-05-12](labs/LAB-05-12.md) | Tạo nghẽn trên link 10 Mbit/s (`tc` shaping), chạy đồng thời luồng "command" (UDP nhỏ, EF) và luồng bulk (TCP, BE); đo latency/jitter/loss trước và sau khi áp dụng priority queue. | khung |
-| [LAB-05-13](labs/LAB-05-13.md) | So sánh bufferbloat giữa `pfifo` và `fq_codel` / `cake` bằng ping trong lúc tải nặng. | khung |
+| [LAB-05-01](labs/LAB-05-01.md) | Cấu hình định tuyến tĩnh Dual-Stack (IPv4 + IPv6) và dự phòng gateway bằng VRRPv3 trên lab 3 router (FRRouting trên Containerlab). | khung |
+| [LAB-05-02](labs/LAB-05-02.md) | Triển khai OSPFv2 và OSPFv3 (single-area rồi mở rộng sang multi-area); chuyển link nối router sang `point-to-point` để loại bỏ bầu chọn DR/BDR không cần thiết. | khung |
+| [LAB-05-03](labs/LAB-05-03.md) | Đo thời gian gián đoạn lưu lượng UDP 100 pkt/s khi đánh sập một đường truyền OSPF: so sánh trước và sau khi bật **BFD**. | khung |
+| [LAB-05-04](labs/LAB-05-04.md) | Dựng phiên eBGP Dual-Stack giữa hai AS độc lập, quảng bá prefix tổng hợp; **[Elective]** viết route-map và prefix-list lọc tuyến đầu vào/đầu ra. | khung |
+| [LAB-05-05](labs/LAB-05-05.md) | Cấu hình **PIM-SM** trên FRRouting (`pimd`) xuyên qua 2 router; phát luồng UDP multicast từ Subnet A sang Subnet B và kiểm tra bảng `(S,G)` / `(*,G)` cùng trạng thái RPF. | khung |
+| [LAB-05-06](labs/LAB-05-06.md) | Cố tình tạo tuyến unicast bất đối xứng để làm hỏng RPF check; chẩn đoán lỗi bằng bộ đếm RPF failure và sửa lại kiến trúc định tuyến. | khung |
+| [LAB-05-07](labs/LAB-05-07.md) | Đánh dấu DSCP (`EF` cho luồng điều khiển UDP gói nhỏ, `AF21` cho telemetry, `CS0` cho tải nền) bằng `nftables` và xác minh trong Wireshark. | khung |
+| [LAB-05-08](labs/LAB-05-08.md) | Bóp băng thông liên kết xuống `10 Mbit/s` bằng `tc`, bơm tải nghẽn TCP đa luồng đồng thời với luồng điều khiển UDP: đo và lập biểu đồ so sánh RTT/jitter/loss giữa `pfifo`, hàng đợi phân lớp ưu tiên (`htb` + prio) và **`fq_codel` / `cake`**. | khung |
 
 ## Đề cương (trích giáo trình)
 
 
 ### Mục tiêu
 
-Hiểu cách router chuyển tiếp packet giữa các subnet, triển khai routing tĩnh, động, dự phòng; định tuyến multicast qua nhiều subnet và phân loại, ưu tiên traffic bằng QoS.
+Hiểu sâu cơ chế chuyển tiếp gói tin ở tầng 3, triển khai định tuyến tĩnh/động với khả năng hội tụ nhanh cho cả IPv4 và IPv6, định tuyến lưu lượng multicast xuyên subnet và thiết kế QoS kiểm soát độ trễ khi nghẽn mạng.
 
-### 5.1. Routing fundamentals
+> [!IMPORTANT]
+> Trong `v1.2`, module này được phân bổ **5 tuần trọn vẹn** (Tuần 9–13), trong đó **IP Multicast** (Tuần 12) và **QoS Engineering** (Tuần 13) mỗi mảng có 1 tuần độc lập để học viên đủ thời gian dựng lab và đo kiểm.
 
-- Router forwarding process.
-- Routing table.
-- Longest Prefix Match.
-- Connected route.
-- Static route.
-- Default route.
-- Administrative distance / route preference.
-- Metric.
-- Recursive next-hop lookup.
-- Control plane và data plane.
+### 5.1. Routing fundamentals (Tuần 9)
 
-### 5.2. Dynamic routing
+- Tách biệt **Control Plane** (xây dựng RIB / Routing Table) và **Data Plane / Forwarding Plane** (tra cứu FIB + bảng adjacency để đóng gói lại frame L2 và giảm TTL/Hop Limit).
+- Quy tắc bất biến khi tra cứu chuyển tiếp: **Longest Prefix Match (LPM)** luôn thắng Administrative Distance và Metric.
+- Connected route, Static route, Default route (`0.0.0.0/0` và `::/0`), Floating static route và Null/Blackhole route (chống routing loop khi gom tuyến).
+- Administrative Distance / Route Preference, Metric và tra cứu next-hop đệ quy (recursive lookup).
+- Dự phòng gateway đầu tiên (FHRP): **VRRPv3 (RFC 9568 — hỗ trợ cả IPv4 và IPv6)**, khái niệm HSRP/GLBP, cơ chế preempt và theo dõi đường uplink (object/interface tracking).
 
-- Routing protocol concepts.
-- Distance vector và link state.
-- RIP – mục tiêu tìm hiểu lịch sử và nguyên lý.
-- OSPF.
-- OSPF areas.
-- Router ID.
-- Neighbor adjacency.
-- DR/BDR.
-- Cost và SPF.
-- Route redistribution.
-- IS-IS overview.
-- EIGRP overview, phụ thuộc nền tảng thiết bị.
+### 5.2. Dynamic routing — IGP (Tuần 10)
 
-### 5.3. BGP
+- Phân loại giao thức định tuyến: Distance Vector (RIP — chỉ xét góc độ lịch sử) vs Link-State (**OSPF**, **IS-IS**) và tổng quan EIGRP.
+- Kiến trúc **OSPFv2 (IPv4)** và **OSPFv3 (IPv6)**: LSDB, thuật toán Dijkstra (SPF), Router ID và phân cấp vùng (Area 0 backbone, multi-area).
+- Máy trạng thái láng giềng OSPF (`Down` → `Init` → `2-Way` → `ExStart` → `Exchange` → `Loading` → `Full`) và các điều kiện bắt buộc để lên adjacency (timers, MTU, area, network type, authentication).
+- Vai trò của DR/BDR trên mạng broadcast vs cấu hình `point-to-point` trên liên kết nối trực tiếp giữa hai router để tăng tốc hội tụ.
+- Cách tính OSPF Cost (reference bandwidth cần chỉnh lại cho link 10G/100G), Passive Interface và rủi ro loop/suboptimal routing khi thực hiện Route Redistribution.
+- **BFD (Bidirectional Forwarding Detection — RFC 5880)**: rút ngắn thời gian phát hiện đứt đường logic từ hàng chục giây xuống dưới 300 ms cho OSPF/BGP/Static/VRRP.
 
-**[Core]** — mức khái niệm, 1 lab eBGP đơn giản:
+### 5.3. BGP, ECMP & Tunneling (Tuần 11)
 
-- Autonomous System.
-- eBGP và iBGP.
-- BGP peering.
-- Prefix advertisement.
-- Internet routing architecture.
+**[Core]** — Kiến trúc nền tảng và 1 bài lab eBGP thực hành:
 
-**[Elective]** — học sâu khi làm WAN/DC:
+- Khái niệm Autonomous System (ASN 2-byte/4-byte), sự khác biệt giữa IGP và EGP.
+- Phân biệt eBGP và iBGP; thiết lập phiên BGP peering qua TCP/179, quảng bá prefix và kiến trúc định tuyến của Internet.
+- Cân bằng tải đa đường chi phí bằng nhau (**ECMP**), Policy-Based Routing (PBR) và nguyên lý đóng gói đường hầm (GRE tunnel, IPsec tunnel overview cùng tác động giảm MTU).
 
-- Path attributes và route selection đầy đủ.
-- Route policy, prefix-list, route-map.
-- BGP security concepts: prefix filtering, RPKI.
-- BGP làm underlay cho data center (liên kết M09).
+**[Elective]** — Chuyên sâu cho WAN & Data Center:
 
-### 5.4. Redundancy và advanced routing
+- Quy trình chọn đường đầy đủ của BGP (Weight/Local_Pref, AS_PATH, MED, eBGP > iBGP, IGP cost…).
+- Kiểm soát chính sách định tuyến bằng Prefix-List, AS-Path Filter, Community và Route-Map.
+- Bảo mật định tuyến Internet: chống rò rỉ tuyến (route leak), prefix filtering và xác thực nguồn gốc bằng **RPKI**.
+- Thiết kế eBGP làm underlay cho Data Center Spine-Leaf (liên kết sang `M09.3`).
 
-- First Hop Redundancy Protocol.
-- VRRP.
-- HSRP/GLBP theo nền tảng hỗ trợ.
-- ECMP.
-- Policy-Based Routing.
-- Route tracking.
-- Failover.
-- GRE tunnel.
-- IPsec tunnel concepts.
-- IPv6 routing và OSPFv3.
-- BFD (Bidirectional Forwarding Detection) để rút ngắn thời gian phát hiện lỗi.
+### 5.4. IP Multicast Routing (Tuần 12)
 
-### 5.5. IP Multicast
+- Quy hoạch không gian địa chỉ Multicast: IPv4 `224.0.0.0/4` (link-local `224.0.0.0/24` không được router chuyển tiếp, administratively scoped `239.0.0.0/8`); IPv6 `ff00::/8` và ý nghĩa của trường Scope.
+- Vai trò của TTL / Hop Limit trong việc khoanh vùng bán kính lan truyền gói multicast.
+- Giao thức đăng ký nhóm tại mạng con: **IGMPv2 (RFC 2236)**, **IGMPv3 (RFC 3376)** và **MLDv2 (RFC 3810)**.
+- Hai mô hình dịch vụ: **Any-Source Multicast (ASM)** và **Source-Specific Multicast (SSM — RFC 4607, đơn giản hơn vì không cần RP)**.
+- Định tuyến multicast với **PIM-SM (RFC 7761)**: vai trò Rendezvous Point (RP), cây chia sẻ `(*,G)` (RPT) và quá trình chuyển sang cây đường đi ngắn nhất `(S,G)` (SPT switchover).
+- Cơ chế chống lặp sống còn **RPF (Reverse Path Forwarding) Check**: router tra bảng unicast về nguồn phát `S`; vì sao định tuyến bất đối xứng (asymmetric routing) làm gói multicast bị drop âm thầm.
+- Rào cản thực tế: vì sao multicast mặc định không đi qua được NAT, stateful firewall chưa mở rule, Wi-Fi công cộng hoặc hầu hết VPN L3; các giải pháp kiến trúc thay thế (chuyển sang unicast, GRE/VXLAN bọc dưới IPsec/WireGuard, multicast proxy/relay, hoặc dùng Discovery Server / Zenoh Router).
+- Liên hệ ứng dụng thực tế: mDNS (`224.0.0.251` — link-local), SSDP, IPTV/camera streaming và ROS 2 DDS RTPS discovery (`239.255.0.1`).
 
-- Multicast address: IPv4 `224.0.0.0/4`, link-local `224.0.0.0/24`, administratively scoped `239.0.0.0/8`; IPv6 `ff00::/8` và scope field.
-- TTL / Hop Limit và phạm vi lan truyền multicast.
-- IGMPv2 (RFC 2236), IGMPv3 (RFC 3376), MLDv2 (RFC 3810).
-- Any-Source Multicast (ASM) và Source-Specific Multicast (SSM, RFC 4607).
-- PIM-SM (RFC 7761): RP, shared tree, shortest-path tree.
-- RPF check và lỗi do routing bất đối xứng.
-- Multicast qua NAT, firewall và VPN: vì sao thường không đi qua được.
-- Lựa chọn thay thế khi không route được multicast: chuyển sang unicast, relay/proxy, discovery server.
-- Liên hệ thực tế: mDNS, SSDP, DDS discovery, video streaming.
+### 5.5. QoS Engineering (Tuần 13)
 
-### 5.6. QoS Engineering
-
-- Vì sao cần QoS: QoS không tạo thêm băng thông, chỉ quyết định ai chịu thiệt khi nghẽn.
-- Mô hình IntServ và DiffServ.
-- DSCP (RFC 2474) và các PHB: EF (RFC 3246), AF (RFC 2597), CS, Default/BE.
-- Bảng service class tham chiếu RFC 4594.
-- Classification và marking; trust boundary; re-marking tại biên.
-- Queuing: FIFO, priority queue, weighted fair queuing, strict priority và nguy cơ starvation.
-- Policing và shaping; token bucket.
-- Congestion avoidance: tail drop, RED/WRED, ECN.
-- Active Queue Management: CoDel, fq_codel (RFC 8290), CAKE; bufferbloat.
-- QoS end-to-end: marking phải được giữ hoặc ánh xạ lại qua switch, router, Wi-Fi, VPN tunnel.
-- Đo hiệu quả QoS: so sánh latency/jitter/loss của từng class dưới tải nghẽn có chủ đích.
+- Định luật cốt lõi: *QoS không sinh thêm băng thông; QoS chỉ quản trị độ trễ, jitter và quyết định gói nào được đi trước hoặc bị hủy khi xảy ra nghẽn.*
+- Mô hình IntServ vs **DiffServ**; cấu trúc trường **DSCP 6-bit (RFC 2474)** và ECN 2-bit trong IPv4 ToS / IPv6 Traffic Class.
+- Các Per-Hop Behaviors (PHB) chuẩn: **EF (RFC 3246)** cho luồng thời gian thực độ trễ cực thấp, **AFxy (RFC 2597)** với phân mức ưu tiên hủy gói, Class Selector (CS) và Best Effort (DF/CS0); tham chiếu khung phân lớp dịch vụ **RFC 4594**.
+- Phân loại (Classification), Đánh dấu (Marking), **Trust Boundary** và Re-marking tại biên mạng.
+- Cơ chế lập lịch hàng đợi (Queuing/Scheduling): FIFO, Weighted Fair Queuing (WFQ/DRR), **Low-Latency / Strict Priority Queue (LLQ)** và nguy cơ bỏ đói băng thông (starvation) nếu không giới hạn trần cho hàng đợi ưu tiên.
+- Thuật toán Token Bucket: phân biệt rõ **Policing** (cắt/hủy hoặc hạ bậc ngay gói vượt ngưỡng → gây burst drop) và **Shaping** (đệm vào hàng đợi làm mượt tốc độ phát ra → tăng nhẹ trễ nhưng hạn chế mất gói).
+- Tránh tắc nghẽn và chống **Bufferbloat**: Tail drop, RED/WRED, ECN và các bộ quản lý hàng đợi chủ động hiện đại (**AQM**: CoDel, **`fq_codel` — RFC 8290**, **`CAKE`**).
+- Tính toàn vẹn QoS đầu-cuối (End-to-End): bảo toàn hoặc sao chép nhãn DSCP ra header ngoài của đường hầm VPN (ToS copying) và ánh xạ DSCP ↔ 802.1p PCP ↔ Wi-Fi WMM.
 
 ### Bài lab
 
-1. Cấu hình static và default route (IPv4 và IPv6).
-2. Dựng topology 3 router và nhiều subnet (FRRouting trên Containerlab hoặc thiết bị thật).
-3. Cấu hình OSPFv2 và OSPFv3 single-area.
-4. Mở rộng OSPF multi-area.
-5. Quan sát neighbor state và routing table.
-6. Mô phỏng mất một đường truyền và đo thời gian hội tụ, có và không có BFD.
-7. Dựng eBGP lab giữa hai AS riêng trong môi trường mô phỏng.
-8. **[Elective]** Kiểm tra route filtering và route policy.
-9. Dựng PIM-SM trên FRRouting (`pimd`) giữa 2 subnet; gửi multicast từ subnet A và nhận ở subnet B.
-10. Phá RPF có chủ đích (route bất đối xứng) và chẩn đoán vì sao receiver không nhận được.
-11. Đánh dấu DSCP trên Linux (`nftables` hoặc `iptables -j DSCP`), kiểm tra bằng Wireshark.
-12. Tạo nghẽn trên link 10 Mbit/s (`tc` shaping), chạy đồng thời luồng "command" (UDP nhỏ, EF) và luồng bulk (TCP, BE); đo latency/jitter/loss trước và sau khi áp dụng priority queue.
-13. So sánh bufferbloat giữa `pfifo` và `fq_codel` / `cake` bằng ping trong lúc tải nặng.
+1. Cấu hình định tuyến tĩnh Dual-Stack (IPv4 + IPv6) và dự phòng gateway bằng VRRPv3 trên lab 3 router (FRRouting trên Containerlab).
+2. Triển khai OSPFv2 và OSPFv3 (single-area rồi mở rộng sang multi-area); chuyển link nối router sang `point-to-point` để loại bỏ bầu chọn DR/BDR không cần thiết.
+3. Đo thời gian gián đoạn lưu lượng UDP 100 pkt/s khi đánh sập một đường truyền OSPF: so sánh trước và sau khi bật **BFD**.
+4. Dựng phiên eBGP Dual-Stack giữa hai AS độc lập, quảng bá prefix tổng hợp; **[Elective]** viết route-map và prefix-list lọc tuyến đầu vào/đầu ra.
+5. Cấu hình **PIM-SM** trên FRRouting (`pimd`) xuyên qua 2 router; phát luồng UDP multicast từ Subnet A sang Subnet B và kiểm tra bảng `(S,G)` / `(*,G)` cùng trạng thái RPF.
+6. Cố tình tạo tuyến unicast bất đối xứng để làm hỏng RPF check; chẩn đoán lỗi bằng bộ đếm RPF failure và sửa lại kiến trúc định tuyến.
+7. Đánh dấu DSCP (`EF` cho luồng điều khiển UDP gói nhỏ, `AF21` cho telemetry, `CS0` cho tải nền) bằng `nftables` và xác minh trong Wireshark.
+8. Bóp băng thông liên kết xuống `10 Mbit/s` bằng `tc`, bơm tải nghẽn TCP đa luồng đồng thời với luồng điều khiển UDP: đo và lập biểu đồ so sánh RTT/jitter/loss giữa `pfifo`, hàng đợi phân lớp ưu tiên (`htb` + prio) và **`fq_codel` / `cake`**.
 
 ### Tiêu chí hoàn thành
 
-- Đọc và giải thích routing table.
-- Chẩn đoán được lỗi route, next-hop và subnet mask.
-- Triển khai được OSPF cơ bản cho IPv4 và IPv6.
-- Giải thích được mục đích của BGP và FHRP.
-- Giải thích được RPF và vì sao multicast khó đi qua NAT/VPN.
-- Thiết kế được bảng class QoS (traffic → DSCP → queue) và chứng minh hiệu quả bằng số đo.
+- Đọc bảng định tuyến, giải thích chính xác đường đi theo LPM và chẩn đoán nhanh lỗi thiếu tuyến chiều về (return route).
+- Triển khai thành thạo OSPFv2/OSPFv3 kèm BFD và giải thích được vai trò của VRRP cùng eBGP.
+- Chứng minh bằng thực nghiệm cơ chế RPF trong PIM-SM và giải thích vì sao multicast cần giải pháp riêng khi qua NAT/VPN.
+- Thiết kế được ma trận QoS (Traffic Class → DSCP → Queue/Policer) và chứng minh bằng số đo thực tế việc triệt tiêu bufferbloat cho luồng nhạy trễ dưới tải nghẽn 100%.

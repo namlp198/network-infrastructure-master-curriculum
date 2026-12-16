@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Kiểm tra hồ sơ lab đủ 8 mục và không còn chỗ trống.
+"""Kiểm tra hồ sơ lab.
 
-    python tools/check_lab_record.py lab-records/LAB-00-01
+    python tools/check_lab_record.py portfolio/M00-lab-tooling   # đủ 8 thành phần
+    python tools/check_lab_record.py practice/M00-lab-01         # notes.md + bằng chứng
 """
 import ipaddress
 import re
@@ -26,8 +27,23 @@ def addresses(text: str):
     return v4, v6
 
 
+def check_practice(folder: Path):
+    """Practice lab: notes.md đã điền và ít nhất một tệp cấu hình/capture/output."""
+    errors = []
+    notes = folder / "notes.md"
+    if not notes.is_file():
+        errors.append("thiếu notes.md")
+    elif PLACEHOLDER in notes.read_text(encoding="utf-8"):
+        errors.append(f"notes.md: còn chỗ trống '{PLACEHOLDER}…>'")
+    if not any(f.is_file() and f.name not in ("notes.md", ".gitkeep") for f in folder.rglob("*")):
+        errors.append("chưa có tệp cấu hình, capture hoặc output đo nào")
+    return errors
+
+
 def check(folder: Path):
     """Trả danh sách lỗi; rỗng nghĩa là đạt."""
+    if folder.parent.name == "practice":
+        return check_practice(folder)
     errors = []
     for d in DIRS:
         if not (folder / d).is_dir():
@@ -62,6 +78,8 @@ def check(folder: Path):
 
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        _s.reconfigure(encoding="utf-8", errors="replace")  # console Windows mặc định không in được tiếng Việt
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     target = Path(sys.argv[1])

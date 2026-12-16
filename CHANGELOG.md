@@ -1,5 +1,17 @@
 # Nhật ký thay đổi
 
+## 1.2 — 2026-12-16
+Nâng CURRICULUM.md từ v1.1 lên v1.2: 40 tuần; bài 0.2 "IP khởi động"; hồ sơ lab hai cấp; PKI/mTLS, Cloud/Hybrid, QUIC, Multi-WAN cho robot; capstone chọn 1 trong 5.
+
+Khác với bản v1.2 gốc:
+- Mục 12.2 ý 7: máy tính robot là PTP `MASTER`, cảm biến mới là `SLAVE`.
+- M13.2: xác suất mất message khi phân mảnh ghi là khoảng 65% (mô hình đơn giản) thay cho "100%"; bỏ con số "giảm trên 90%" lưu lượng discovery vì không có nguồn.
+- M08 lab 1: 6 vùng (bản gốc ghi 5 nhưng liệt kê 6).
+- Lịch tuần 11: sửa một chữ tiếng Nga.
+- Giữ lại hai lab của v1.1: chồng kênh/độ rộng kênh (M06 lab 7) và ring redundancy (M11 lab 4).
+
+Repo: đánh lại số bài M00; thêm bài 0.2; LAB-00-03 thêm thí nghiệm offload; `practice/` và `portfolio/` thay cho `lab-records/`; khung M01–M13 sinh lại (81 lab).
+
 ## 1.1.1 — 2026-12-16
 - Dựng cấu trúc repo từ CURRICULUM.md v1.1: 14 module (README, khung bài học và lab), 5 đề capstone, template, lộ trình, tài liệu tham khảo.
 - Công cụ: `build_repo.py`, `check_labs.py`, `new_lab_record.py`, `check_lab_record.py`; script môi trường WSL2/Ubuntu.
