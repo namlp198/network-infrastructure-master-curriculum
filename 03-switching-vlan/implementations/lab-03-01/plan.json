@@ -1,0 +1,4 @@
+{
+  "p1": {"access": 10}, "p2": {"access": 20}, "p3": {"access": 30},
+  "trunk": {"tagged": [10, 20, 30]}
+}

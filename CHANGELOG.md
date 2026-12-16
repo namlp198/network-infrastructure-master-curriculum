@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 1.2.3 — 2026-12-16
+- M03 viết đầy đủ: 5 bài học, 8 lab, `topo_switch.sh`, `topo_loop.sh`, `mcast.py`, test và lời giải tham khảo.
+
 ## 1.2.2 — 2026-12-16
 - M02 viết đầy đủ: 6 bài học, 6 lab, `topo3.sh`, `make_certs.sh`, test và lời giải tham khảo.
 

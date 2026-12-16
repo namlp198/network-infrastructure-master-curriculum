@@ -6,24 +6,24 @@
 
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
-| [3.1](lessons/3.1-ethernet-switching.md) | Ethernet switching | khung |
-| [3.2](lessons/3.2-vlan-trunking.md) | VLAN & Trunking | khung |
-| [3.3](lessons/3.3-loop-prevention-va-link-aggregation.md) | Loop prevention và Link Aggregation | khung |
-| [3.4](lessons/3.4-discovery-va-bao-mat-tang-truy-cap-first-hop-secur.md) | Discovery và bảo mật tầng truy cập (First-Hop Security) | khung |
-| [3.5](lessons/3.5-multicast-va-qos-o-layer-2.md) | Multicast và QoS ở Layer 2 | khung |
+| [3.1](lessons/3.1-ethernet-switching.md) | Ethernet switching | đã viết |
+| [3.2](lessons/3.2-vlan-trunking.md) | VLAN & Trunking | đã viết |
+| [3.3](lessons/3.3-loop-prevention-va-link-aggregation.md) | Loop prevention và Link Aggregation | đã viết |
+| [3.4](lessons/3.4-discovery-va-bao-mat-tang-truy-cap-first-hop-secur.md) | Discovery và bảo mật tầng truy cập (First-Hop Security) | đã viết |
+| [3.5](lessons/3.5-multicast-va-qos-o-layer-2.md) | Multicast và QoS ở Layer 2 | đã viết |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-03-01](labs/LAB-03-01.md) | Thiết lập 3 VLAN trên switch managed (hoặc OVS/Linux bridge VLAN filtering + Containerlab), cấu hình access port và trunk port. | khung |
-| [LAB-03-02](labs/LAB-03-02.md) | Bắt gói trên đường trunk bằng Wireshark (`vlan.id == ...`) để xác minh thẻ 802.1Q và trường PCP. | khung |
-| [LAB-03-03](labs/LAB-03-03.md) | Dựng Inter-VLAN routing cơ bản (Router-on-a-Stick hoặc SVI) với IP plan mẫu để kiểm chứng kết nối liên VLAN. | khung |
-| [LAB-03-04](labs/LAB-03-04.md) | Cắm vòng lặp vật lý/ảo giữa các switch trong lab cô lập; quan sát RSTP khóa cổng Alternate, thay đổi Root Bridge có chủ đích và đo thời gian hội tụ khi rút một cáp. | khung |
-| [LAB-03-05](labs/LAB-03-05.md) | Cấu hình LACP (active-active) gộp 2 cổng trunk giữa hai switch và xác minh trạng thái neighbor qua LLDP. | khung |
-| [LAB-03-06](labs/LAB-03-06.md) | Phát luồng UDP multicast bằng `iperf2` (`iperf -s -u -B 239.1.1.1` ở receiver, `iperf -c 239.1.1.1 -u -T 4 -b 5M` ở sender — lưu ý `iperf3` không hỗ trợ multicast); chứng minh hiện tượng flood trên cổng không đăng ký khi tắt IGMP snooping. | khung |
-| [LAB-03-07](labs/LAB-03-07.md) | Bật IGMP snooping **kèm IGMP querier**, xác nhận lưu lượng multicast chỉ còn đi ra đúng cổng có receiver. | khung |
-| [LAB-03-08](labs/LAB-03-08.md) | Gắn nhãn PCP trên Linux VLAN sub-interface (`ip link set ... type vlan egress-qos-map`) và xác nhận giá trị PCP trong frame bắt được. | khung |
+| [LAB-03-01](labs/LAB-03-01.md) | Thiết lập 3 VLAN trên switch managed (hoặc OVS/Linux bridge VLAN filtering + Containerlab), cấu hình access port và trunk port. | đã viết |
+| [LAB-03-02](labs/LAB-03-02.md) | Bắt gói trên đường trunk bằng Wireshark (`vlan.id == ...`) để xác minh thẻ 802.1Q và trường PCP. | đã viết |
+| [LAB-03-03](labs/LAB-03-03.md) | Dựng Inter-VLAN routing cơ bản (Router-on-a-Stick hoặc SVI) với IP plan mẫu để kiểm chứng kết nối liên VLAN. | đã viết |
+| [LAB-03-04](labs/LAB-03-04.md) | Cắm vòng lặp vật lý/ảo giữa các switch trong lab cô lập; quan sát RSTP khóa cổng Alternate, thay đổi Root Bridge có chủ đích và đo thời gian hội tụ khi rút một cáp. | đã viết |
+| [LAB-03-05](labs/LAB-03-05.md) | Cấu hình LACP (active-active) gộp 2 cổng trunk giữa hai switch và xác minh trạng thái neighbor qua LLDP. | đã viết |
+| [LAB-03-06](labs/LAB-03-06.md) | Phát luồng UDP multicast bằng `iperf2` (`iperf -s -u -B 239.1.1.1` ở receiver, `iperf -c 239.1.1.1 -u -T 4 -b 5M` ở sender — lưu ý `iperf3` không hỗ trợ multicast); chứng minh hiện tượng flood trên cổng không đăng ký khi tắt IGMP snooping. | đã viết |
+| [LAB-03-07](labs/LAB-03-07.md) | Bật IGMP snooping **kèm IGMP querier**, xác nhận lưu lượng multicast chỉ còn đi ra đúng cổng có receiver. | đã viết |
+| [LAB-03-08](labs/LAB-03-08.md) | Gắn nhãn PCP trên Linux VLAN sub-interface (`ip link set ... type vlan egress-qos-map`) và xác nhận giá trị PCP trong frame bắt được. | đã viết |
 
 ## Đề cương (trích giáo trình)
 
