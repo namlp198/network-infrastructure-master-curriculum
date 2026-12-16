@@ -1,5 +1,8 @@
 # Nhật ký thay đổi
 
+## 1.2.2 — 2026-12-16
+- M02 viết đầy đủ: 6 bài học, 6 lab, `topo3.sh`, `make_certs.sh`, test và lời giải tham khảo.
+
 ## 1.2.1 — 2026-12-16
 - M01 viết đầy đủ: 4 bài học, 5 lab, mã nền (`topo2.sh`, `udp_probe.py`), test và lời giải tham khảo.
 

@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 M0 = ROOT / "00-lab-tooling" / "implementations"
 M1 = ROOT / "01-network-fundamentals" / "implementations"
+M2 = ROOT / "02-osi-tcpip" / "implementations"
 
 # (mô tả, tệp test, các thư mục thêm vào PYTHONPATH)
 CASES = [
@@ -23,6 +24,12 @@ CASES = [
     ("LAB-01-02 (lời giải tham khảo)", M1 / "lab-01-02/test_pingfit.py", [M1 / "reference/lab-01-02"]),
     ("LAB-01-03 (lời giải tham khảo)", M1 / "lab-01-03/test_goodput.py", [M1 / "reference/lab-01-03"]),
     ("LAB-01-04 (lời giải tham khảo)", M1 / "lab-01-04/test_udpstats.py", [M1 / "reference/lab-01-04"]),
+    ("LAB-02-01 (lời giải tham khảo)", M2 / "lab-02-01/test_ndp.py", [M2 / "reference/lab-02-01"]),
+    ("LAB-02-02 (lời giải tham khảo)", M2 / "lab-02-02/test_tcpanalyze.py", [M2 / "reference/lab-02-02"]),
+    ("LAB-02-03 (lời giải tham khảo)", M2 / "lab-02-03/test_dnsmsg.py", [M2 / "reference/lab-02-03"]),
+    ("LAB-02-04 (lời giải tham khảo)", M2 / "lab-02-04/test_framing.py", [M2 / "reference/lab-02-04"]),
+    ("LAB-02-05 (lời giải tham khảo)", M2 / "lab-02-05/test_pmtu.py", [M2 / "reference/lab-02-05"]),
+    ("LAB-02-06 (lời giải tham khảo)", M2 / "lab-02-06/test_handshake.py", [M2 / "reference/lab-02-06"]),
 ]
 
 

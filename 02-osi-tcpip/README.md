@@ -6,23 +6,23 @@
 
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
-| [2.1](lessons/2.1-osi-model.md) | OSI model | khung |
-| [2.2](lessons/2.2-tcp-ip-model-va-qua-trinh-dong-goi.md) | TCP/IP model và quá trình đóng gói | khung |
-| [2.3](lessons/2.3-ethernet-va-arp.md) | Ethernet và ARP | khung |
-| [2.4](lessons/2.4-internet-protocol-ipv4-ipv6.md) | Internet Protocol (IPv4 & IPv6) | khung |
-| [2.5](lessons/2.5-transport-layer-tcp-udp-quic.md) | Transport layer (TCP, UDP & QUIC) | khung |
-| [2.6](lessons/2.6-application-protocols-tls-fundamentals.md) | Application protocols & TLS fundamentals | khung |
+| [2.1](lessons/2.1-osi-model.md) | OSI model | đã viết |
+| [2.2](lessons/2.2-tcp-ip-model-va-qua-trinh-dong-goi.md) | TCP/IP model và quá trình đóng gói | đã viết |
+| [2.3](lessons/2.3-ethernet-va-arp.md) | Ethernet và ARP | đã viết |
+| [2.4](lessons/2.4-internet-protocol-ipv4-ipv6.md) | Internet Protocol (IPv4 & IPv6) | đã viết |
+| [2.5](lessons/2.5-transport-layer-tcp-udp-quic.md) | Transport layer (TCP, UDP & QUIC) | đã viết |
+| [2.6](lessons/2.6-application-protocols-tls-fundamentals.md) | Application protocols & TLS fundamentals | đã viết |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-02-01](labs/LAB-02-01.md) | Bắt và giải phẫu toàn bộ quá trình ARP (IPv4) và ICMPv6 Neighbor Solicitation/Advertisement (IPv6) khi hai host lần đầu giao tiếp. | khung |
-| [LAB-02-02](labs/LAB-02-02.md) | Phân tích một phiên TCP hoàn chỉnh trong Wireshark: handshake, trao đổi MSS/Window Scale, biến thiên Seq/Ack và quá trình đóng kết nối. | khung |
-| [LAB-02-03](labs/LAB-02-03.md) | Thực hiện truy vấn DNS bằng `dig` (+trace), bắt gói để đối chiếu Transaction ID, cờ phản hồi và TTL. | khung |
-| [LAB-02-04](labs/LAB-02-04.md) | Viết cặp TCP client/server và UDP client/server ngắn bằng Python; bắt gói trên loopback/veth để quan sát trực tiếp hành vi phân mảnh luồng byte của TCP so với ranh giới bản tin của UDP. | khung |
-| [LAB-02-05](labs/LAB-02-05.md) | Dùng `ping -M do` và `traceroute`/`tracepath` để kiểm chứng cơ chế giảm TTL/Hop Limit và thông điệp ICMP Time Exceeded / Fragmentation Needed. | khung |
-| [LAB-02-06](labs/LAB-02-06.md) | Bắt một phiên truy cập HTTPS (TLS 1.3) và một phiên HTTP/3 (QUIC qua UDP/443) bằng Wireshark để so sánh số vòng bắt tay (RTT) trước khi dữ liệu ứng dụng được truyền. | khung |
+| [LAB-02-01](labs/LAB-02-01.md) | Bắt và giải phẫu toàn bộ quá trình ARP (IPv4) và ICMPv6 Neighbor Solicitation/Advertisement (IPv6) khi hai host lần đầu giao tiếp. | đã viết |
+| [LAB-02-02](labs/LAB-02-02.md) | Phân tích một phiên TCP hoàn chỉnh trong Wireshark: handshake, trao đổi MSS/Window Scale, biến thiên Seq/Ack và quá trình đóng kết nối. | đã viết |
+| [LAB-02-03](labs/LAB-02-03.md) | Thực hiện truy vấn DNS bằng `dig` (+trace), bắt gói để đối chiếu Transaction ID, cờ phản hồi và TTL. | đã viết |
+| [LAB-02-04](labs/LAB-02-04.md) | Viết cặp TCP client/server và UDP client/server ngắn bằng Python; bắt gói trên loopback/veth để quan sát trực tiếp hành vi phân mảnh luồng byte của TCP so với ranh giới bản tin của UDP. | đã viết |
+| [LAB-02-05](labs/LAB-02-05.md) | Dùng `ping -M do` và `traceroute`/`tracepath` để kiểm chứng cơ chế giảm TTL/Hop Limit và thông điệp ICMP Time Exceeded / Fragmentation Needed. | đã viết |
+| [LAB-02-06](labs/LAB-02-06.md) | Bắt một phiên truy cập HTTPS (TLS 1.3) và một phiên HTTP/3 (QUIC qua UDP/443) bằng Wireshark để so sánh số vòng bắt tay (RTT) trước khi dữ liệu ứng dụng được truyền. | đã viết |
 
 ## Đề cương (trích giáo trình)
 

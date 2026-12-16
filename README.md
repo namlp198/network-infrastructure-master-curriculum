@@ -35,9 +35,9 @@ Capstone: [capstone/](capstone/). Khác: `env/` (môi trường), `tools/` (scri
 
 ## Trạng thái nội dung
 
-Repo có **14 module, 68 bài học, 81 lab, 5 đề capstone**. Đã viết đầy đủ: **M00** (bài 0.1–0.4, LAB-00-01…05) và **M01** (bài 1.1–1.4, LAB-01-01…05), kèm mã nền, test, lời giải tham khảo. Các module M02–M13 mới là khung sinh từ giáo trình (`Trạng thái: khung`).
+Repo có **14 module, 68 bài học, 81 lab, 5 đề capstone**. Đã viết đầy đủ: **M00** (bài 0.1–0.4, LAB-00-01…05) **M01** (bài 1.1–1.4, LAB-01-01…05) và **M02** (bài 2.1–2.6, LAB-02-01…06), kèm mã nền, test, lời giải tham khảo. Các module M03–M13 mới là khung sinh từ giáo trình (`Trạng thái: khung`).
 
-Đã kiểm chứng: `python tools/check_labs.py` đạt trên Windows; topology lời giải của LAB-00-01 chạy và đạt `check_topology.py` trên WSL2. **Chưa chạy thử:** `bootstrap.sh`, `setup-wsl2.ps1`, các lệnh `tcpdump`/`tshark`/`iperf3` trong lab (máy dựng repo chưa cài các công cụ này); dữ liệu test iperf3 là JSON viết tay. Thí nghiệm tắt/bật TSO/GRO của LAB-00-03 đã kiểm trên WSL2 bằng socket Python (frame lớn nhất 65226 byte khi bật, 1514 byte khi tắt), chưa chạy bằng `iperf3`/`tcpdump`. M01: các bước netem, ping và UDP của LAB-01-02/04 đã chạy trên WSL2; LAB-01-03 kiểm bằng socket Python; phần phần cứng thật (LAB-01-01, 01-05) chưa chạy.
+Đã kiểm chứng: `python tools/check_labs.py` đạt trên Windows; topology lời giải của LAB-00-01 chạy và đạt `check_topology.py` trên WSL2. **Chưa chạy thử:** `bootstrap.sh`, `setup-wsl2.ps1`, các lệnh `tcpdump`/`tshark`/`iperf3` trong lab (máy dựng repo chưa cài các công cụ này); dữ liệu test iperf3 là JSON viết tay. Thí nghiệm tắt/bật TSO/GRO của LAB-00-03 đã kiểm trên WSL2 bằng socket Python (frame lớn nhất 65226 byte khi bật, 1514 byte khi tắt), chưa chạy bằng `iperf3`/`tcpdump`. M01: các bước netem, ping và UDP của LAB-01-02/04 đã chạy trên WSL2; LAB-01-03 kiểm bằng socket Python; phần phần cứng thật (LAB-01-01, 01-05) chưa chạy. M02: các luồng ARP/NDP, TCP, socket, TLS, PMTU và truy vấn DNS đã chạy trên WSL2 (capture bằng socket Python thay cho `tcpdump`); phần PMTU black hole, HTTP/3, `dig` và `tracepath` chưa chạy.
 
 ## Quy ước
 
