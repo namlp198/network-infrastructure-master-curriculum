@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+.DS_Store
+
+# Packet capture có thể chứa dữ liệu nhạy cảm: chỉ commit capture của lab cô lập, đặt trong hồ sơ lab
+*.pcap
+*.pcapng
+!lab-records/**/captures/*.pcap
+!lab-records/**/captures/*.pcapng
+
+# Khóa và bí mật (WireGuard, TLS, SSH)
+*.key
+*.pem
+*.psk
+.env
