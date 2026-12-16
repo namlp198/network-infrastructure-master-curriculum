@@ -6,24 +6,24 @@
 
 | Bài | Chủ đề | Trạng thái |
 |---|---|---|
-| [5.1](lessons/5.1-routing-fundamentals.md) | Routing fundamentals | khung |
-| [5.2](lessons/5.2-dynamic-routing-igp.md) | Dynamic routing — IGP | khung |
-| [5.3](lessons/5.3-bgp-ecmp-tunneling.md) | BGP, ECMP & Tunneling | khung |
-| [5.4](lessons/5.4-ip-multicast-routing.md) | IP Multicast Routing | khung |
-| [5.5](lessons/5.5-qos-engineering.md) | QoS Engineering | khung |
+| [5.1](lessons/5.1-routing-fundamentals.md) | Routing fundamentals | đã viết |
+| [5.2](lessons/5.2-dynamic-routing-igp.md) | Dynamic routing — IGP | đã viết |
+| [5.3](lessons/5.3-bgp-ecmp-tunneling.md) | BGP, ECMP & Tunneling | đã viết |
+| [5.4](lessons/5.4-ip-multicast-routing.md) | IP Multicast Routing | đã viết |
+| [5.5](lessons/5.5-qos-engineering.md) | QoS Engineering | đã viết |
 
 ## Lab
 
 | Lab | Đề bài | Trạng thái |
 |---|---|---|
-| [LAB-05-01](labs/LAB-05-01.md) | Cấu hình định tuyến tĩnh Dual-Stack (IPv4 + IPv6) và dự phòng gateway bằng VRRPv3 trên lab 3 router (FRRouting trên Containerlab). | khung |
-| [LAB-05-02](labs/LAB-05-02.md) | Triển khai OSPFv2 và OSPFv3 (single-area rồi mở rộng sang multi-area); chuyển link nối router sang `point-to-point` để loại bỏ bầu chọn DR/BDR không cần thiết. | khung |
-| [LAB-05-03](labs/LAB-05-03.md) | Đo thời gian gián đoạn lưu lượng UDP 100 pkt/s khi đánh sập một đường truyền OSPF: so sánh trước và sau khi bật **BFD**. | khung |
-| [LAB-05-04](labs/LAB-05-04.md) | Dựng phiên eBGP Dual-Stack giữa hai AS độc lập, quảng bá prefix tổng hợp; **[Elective]** viết route-map và prefix-list lọc tuyến đầu vào/đầu ra. | khung |
-| [LAB-05-05](labs/LAB-05-05.md) | Cấu hình **PIM-SM** trên FRRouting (`pimd`) xuyên qua 2 router; phát luồng UDP multicast từ Subnet A sang Subnet B và kiểm tra bảng `(S,G)` / `(*,G)` cùng trạng thái RPF. | khung |
-| [LAB-05-06](labs/LAB-05-06.md) | Cố tình tạo tuyến unicast bất đối xứng để làm hỏng RPF check; chẩn đoán lỗi bằng bộ đếm RPF failure và sửa lại kiến trúc định tuyến. | khung |
-| [LAB-05-07](labs/LAB-05-07.md) | Đánh dấu DSCP (`EF` cho luồng điều khiển UDP gói nhỏ, `AF21` cho telemetry, `CS0` cho tải nền) bằng `nftables` và xác minh trong Wireshark. | khung |
-| [LAB-05-08](labs/LAB-05-08.md) | Bóp băng thông liên kết xuống `10 Mbit/s` bằng `tc`, bơm tải nghẽn TCP đa luồng đồng thời với luồng điều khiển UDP: đo và lập biểu đồ so sánh RTT/jitter/loss giữa `pfifo`, hàng đợi phân lớp ưu tiên (`htb` + prio) và **`fq_codel` / `cake`**. | khung |
+| [LAB-05-01](labs/LAB-05-01.md) | Cấu hình định tuyến tĩnh Dual-Stack (IPv4 + IPv6) và dự phòng gateway bằng VRRPv3 trên lab 3 router (FRRouting trên Containerlab). | đã viết |
+| [LAB-05-02](labs/LAB-05-02.md) | Triển khai OSPFv2 và OSPFv3 (single-area rồi mở rộng sang multi-area); chuyển link nối router sang `point-to-point` để loại bỏ bầu chọn DR/BDR không cần thiết. | đã viết |
+| [LAB-05-03](labs/LAB-05-03.md) | Đo thời gian gián đoạn lưu lượng UDP 100 pkt/s khi đánh sập một đường truyền OSPF: so sánh trước và sau khi bật **BFD**. | đã viết |
+| [LAB-05-04](labs/LAB-05-04.md) | Dựng phiên eBGP Dual-Stack giữa hai AS độc lập, quảng bá prefix tổng hợp; **[Elective]** viết route-map và prefix-list lọc tuyến đầu vào/đầu ra. | đã viết |
+| [LAB-05-05](labs/LAB-05-05.md) | Cấu hình **PIM-SM** trên FRRouting (`pimd`) xuyên qua 2 router; phát luồng UDP multicast từ Subnet A sang Subnet B và kiểm tra bảng `(S,G)` / `(*,G)` cùng trạng thái RPF. | đã viết |
+| [LAB-05-06](labs/LAB-05-06.md) | Cố tình tạo tuyến unicast bất đối xứng để làm hỏng RPF check; chẩn đoán lỗi bằng bộ đếm RPF failure và sửa lại kiến trúc định tuyến. | đã viết |
+| [LAB-05-07](labs/LAB-05-07.md) | Đánh dấu DSCP (`EF` cho luồng điều khiển UDP gói nhỏ, `AF21` cho telemetry, `CS0` cho tải nền) bằng `nftables` và xác minh trong Wireshark. | đã viết |
+| [LAB-05-08](labs/LAB-05-08.md) | Bóp băng thông liên kết xuống `10 Mbit/s` bằng `tc`, bơm tải nghẽn TCP đa luồng đồng thời với luồng điều khiển UDP: đo và lập biểu đồ so sánh RTT/jitter/loss giữa `pfifo`, hàng đợi phân lớp ưu tiên (`htb` + prio) và **`fq_codel` / `cake`**. | đã viết |
 
 ## Đề cương (trích giáo trình)
 

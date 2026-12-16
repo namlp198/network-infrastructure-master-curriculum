@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## 1.2.5 — 2026-12-16
+- M05 viết đầy đủ: 5 bài học, 8 lab, `topo_routers.sh`, `frr_ns.sh`, `qos.sh`, `udpflow.py`, test và lời giải tham khảo.
+- `bootstrap.sh` cài thêm `frr`, `keepalived`.
+
 ## 1.2.4 — 2026-12-16
 - M04 viết đầy đủ: 5 bài học, 5 lab, `send_ra.py`, test và lời giải tham khảo.
 - `bootstrap.sh` cài thêm `nftables`, `conntrack`, `dnsmasq-base`, `radvd`, `ipcalc`.

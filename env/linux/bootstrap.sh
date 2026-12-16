@@ -7,7 +7,7 @@ SUDO=""; [[ $EUID -eq 0 ]] || SUDO="sudo"
 
 PKGS=(iproute2 iputils-ping iputils-tracepath traceroute mtr-tiny ethtool
       tcpdump tshark iperf3 iperf dnsutils bridge-utils jq git python3
-      nftables conntrack dnsmasq-base radvd ipcalc)
+      nftables conntrack dnsmasq-base radvd ipcalc frr keepalived)
 
 log "Cài: ${PKGS[*]}"
 $SUDO apt-get update
