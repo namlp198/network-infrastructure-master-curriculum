@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0.4 — Công cụ đo</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-04--công-cụ-đo">Bài 0.4 — Công cụ đo</h1>
+<blockquote>
+<p><strong>Module:</strong> M00 · <strong>Thời lượng gợi ý:</strong> 4–5 giờ
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 0.4 · <strong>Lab:</strong> <a href="../labs/LAB-00-04.html">LAB-00-04</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>&quot;Mạng nhanh&quot; không đo được. Cần con số, đơn vị, phương pháp và điều kiện đo; thiếu một trong bốn thì không so sánh được trước và sau khi sửa.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân biệt link status, connectivity, throughput, latency, jitter, loss.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Dùng ping (gồm kiểm tra MTU), traceroute/tracepath/mtr, iperf3, dig.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Đọc đúng kết quả và biết giới hạn của từng công cụ.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Ghi kết quả đo tái lập được.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="0.1-moi-truong-lab.html">Bài 0.1</a>, <a href="0.3-cong-cu-quan-sat.html">bài 0.3</a>.</p>
+<h2 id="4-lý-thuyết-và-cơ-chế">4. Lý thuyết và cơ chế</h2>
+<h3 id="41-đo-cái-gì">4.1 Đo cái gì</h3>
+<table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th>Nghĩa</th>
+<th>Công cụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Link status</td>
+<td>Có carrier, tốc độ đàm phán</td>
+<td><code>ip link</code>, <code>ethtool</code></td>
+</tr>
+<tr>
+<td>Connectivity</td>
+<td>Tới được hay không</td>
+<td><code>ping</code>, kết nối TCP</td>
+</tr>
+<tr>
+<td>Throughput / goodput</td>
+<td>Dữ liệu chuyển được mỗi giây (goodput: chỉ phần dữ liệu ứng dụng)</td>
+<td><code>iperf3</code></td>
+</tr>
+<tr>
+<td>Latency (RTT)</td>
+<td>Thời gian đi và về</td>
+<td><code>ping</code></td>
+</tr>
+<tr>
+<td>Jitter</td>
+<td>Độ biến thiên của trễ</td>
+<td><code>iperf3 -u</code>, phân bố RTT</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Tỉ lệ gói mất</td>
+<td><code>iperf3 -u</code>, <code>ping</code>, <code>mtr</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Giới hạn lý thuyết.</strong> Ethernet 1 Gbit/s, MTU 1500, TCP/IPv4 có timestamp: mỗi frame chiếm trên dây <code>1500 + 14 + 4 + 8 + 12 = 1538</code> byte (header, FCS, preamble, khoảng cách liên frame) và mang <code>1500 − 20 − 32 = 1448</code> byte dữ liệu ⇒ goodput tối đa <code>1000 × 1448/1538 ≈ 941 Mbit/s</code>. Đo được 941 trên gigabit là kịch trần.</p>
+<p><strong>TCP và BDP.</strong> Throughput một luồng TCP không vượt quá <code>cửa sổ / RTT</code>. Cửa sổ 64 KiB, RTT 20 ms ⇒ <code>65536 × 8 / 0.02 ≈ 26 Mbit/s</code>, dù link 1 Gbit/s. Bandwidth-delay product của link đó là <code>10⁹ × 0.02 / 8 = 2.5 MB</code>: cửa sổ phải cỡ này mới lấp đầy. Vì vậy <code>-P 4</code> cho tổng cao hơn một luồng gợi ý giới hạn cửa sổ hoặc loss, không phải thiếu băng thông.</p>
+<h3 id="42-ping">4.2 ping</h3>
+<p>ICMP echo, đo RTT. <code>ping -M do -s N</code> (IPv4, Linux) cấm phân mảnh: gói IP dài <code>N + 28</code>. MTU 1500 ⇒ <code>-s 1472</code> qua, <code>-s 1473</code> lỗi. IPv6: header 40 + ICMPv6 8 ⇒ <code>-s 1452</code>. Trên Windows: <code>ping -f -l 1472</code>.</p>
+<p>Giới hạn: thiết bị có thể ưu tiên thấp hoặc chặn ICMP. Ping không qua <strong>không</strong> chứng minh mất kết nối; ping qua <strong>không</strong> chứng minh ứng dụng chạy.</p>
+<h3 id="43-traceroute-tracepath-mtr">4.3 traceroute, tracepath, mtr</h3>
+<p>Gửi gói với TTL/Hop Limit tăng dần; mỗi router làm TTL về 0 trả ICMP Time Exceeded. <code>tracepath</code> không cần root và báo PMTU. <code>mtr</code> lặp liên tục, cho loss và RTT theo hop.</p>
+<p>Đọc <code>mtr</code> đúng: loss ở hop giữa nhưng <strong>không</strong> kéo đến đích thường do router giới hạn tốc độ trả ICMP, không phải mất gói chuyển tiếp. Đường về có thể khác đường đi và không hiện ra. <code>*</code> chỉ nghĩa là không nhận được trả lời.</p>
+<h3 id="44-iperf3">4.4 iperf3</h3>
+<p>Mặc định client gửi, server nhận.</p>
+<table>
+<thead>
+<tr>
+<th>Tùy chọn</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-s</code> / <code>-c host</code></td>
+<td>server / client</td>
+</tr>
+<tr>
+<td><code>-R</code></td>
+<td>đảo chiều (server gửi): đo hai chiều, hữu ích qua NAT</td>
+</tr>
+<tr>
+<td><code>-P n</code></td>
+<td>n luồng song song</td>
+</tr>
+<tr>
+<td><code>-u -b 10M</code></td>
+<td>UDP ở tốc độ đặt trước (mặc định chỉ 1 Mbit/s)</td>
+</tr>
+<tr>
+<td><code>-t</code>, <code>-O</code></td>
+<td>thời lượng; bỏ vài giây khởi động TCP</td>
+</tr>
+<tr>
+<td><code>-J</code>, <code>--get-server-output</code></td>
+<td>JSON; lấy cả báo cáo phía server</td>
+</tr>
+</tbody>
+</table>
+<p>TCP báo throughput và retransmit; UDP báo jitter và loss <strong>tại phía nhận</strong>. UDP gửi quá khả năng link thì &quot;bitrate gửi&quot; vẫn cao còn bên nhận mất nhiều: luôn lấy số phía nhận. iperf3 không hỗ trợ multicast (dùng iperf 2, M03).</p>
+<h3 id="45-dig">4.5 dig</h3>
+<p><code>dig A example.com</code>, <code>dig AAAA ...</code>, <code>dig @server tên</code>, <code>dig +trace</code>. Đọc <code>status</code> (NOERROR, NXDOMAIN, SERVFAIL), <code>ANSWER</code>, <code>Query time</code>, và <strong>server nào đã trả lời</strong>. <code>ping tên</code> hỏng có thể do DNS chứ không do đường truyền: thử bằng địa chỉ IP để tách hai việc.</p>
+<h2 id="5-topology-đo">5. Topology đo</h2>
+<pre><code>client (iperf3 -c) ──► [thiết bị/đường cần đo] ──► server (iperf3 -s)
+</code></pre>
+<p>Endpoint phải nhanh hơn đường cần đo. Nếu CPU một đầu chạm 100% thì bạn đang đo máy, không đo mạng (xem <code>cpu_utilization_percent</code> trong JSON).</p>
+<h2 id="6-ghi-kết-quả">6. Ghi kết quả</h2>
+<p>Mỗi số trong <code>results.md</code> kèm: thời điểm; topology và thiết bị; phiên bản công cụ; lệnh đầy đủ; tải nền; số lần lặp; trung vị và khoảng. Ví dụ:</p>
+<table>
+<thead>
+<tr>
+<th>Phép đo</th>
+<th>Lệnh</th>
+<th>Điều kiện</th>
+<th>Kết quả (5 lần)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP h1→h2</td>
+<td><code>iperf3 -c 10.10.0.12 -t 10</code></td>
+<td>veth, netem 10 Mbit, WSL2, máy rảnh</td>
+<td>trung vị …, min–max …</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Đo baseline khi mạng khỏe; về sau mới có cái để so.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Trung bình che mất đuôi: dùng p95/p99 và khoảng gián đoạn dài nhất; đo trong lúc robot di chuyển (M06). <code>ping</code> 1 gói/s không thấy được gián đoạn vài trăm ms.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi-và-cách-gỡ">8. Chế độ lỗi và cách gỡ</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân có thể</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping nhỏ được, truyền file treo</td>
+<td>MTU/PMTUD hỏng (ICMP bị chặn, tunnel)</td>
+<td><code>ping -M do -s</code>, <code>tracepath</code></td>
+</tr>
+<tr>
+<td>TCP thấp nhiều so với UDP</td>
+<td>Loss, RTT lớn, cửa sổ nhỏ</td>
+<td>retransmit, <code>ss -ti</code>, <code>-P</code></td>
+</tr>
+<tr>
+<td>Kết quả dao động mạnh</td>
+<td>Tải nền, Wi-Fi, CPU tiết kiệm điện</td>
+<td>lặp lại, ghi điều kiện</td>
+</tr>
+<tr>
+<td><code>mtr</code> báo loss 50% ở hop 3, đích 0%</td>
+<td>Rate-limit ICMP</td>
+<td>xem loss tại đích</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>Tính goodput TCP tối đa trên Fast Ethernet 100 Mbit/s với giả định ở 4.1.</li>
+<li>MTU của tunnel là 1420: giá trị <code>-s</code> IPv4 lớn nhất là bao nhiêu? (Đáp: 1392.)</li>
+<li>Link 100 Mbit/s, RTT 50 ms: BDP là bao nhiêu byte?</li>
+<li>Vì sao loss ở hop giữa trong <code>mtr</code> chưa chắc là lỗi?</li>
+<li>UDP <code>-b 100M</code> trên link 10 Mbit/s: bên gửi và bên nhận báo gì?</li>
+<li>Vì sao một phép ping không đủ để kết luận?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p><code>man ping</code>, <code>man mtr</code>, <code>man iperf3</code>; RFC 8201 (PMTUD cho IPv6).</p>
+
+</body>
+</html>

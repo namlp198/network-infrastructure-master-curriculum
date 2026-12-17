@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5.1 — Routing fundamentals</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-51--routing-fundamentals">Bài 5.1 — Routing fundamentals</h1>
+<blockquote>
+<p><strong>Module:</strong> M05 · <strong>Thời lượng gợi ý:</strong> 1 tuần
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 5.1 · <strong>Lab:</strong> <a href="../labs/LAB-05-01.html">LAB-05-01</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Router nhận một gói: chuyển ra đâu? Và khi gateway duy nhất hỏng thì sao?</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân biệt control plane và data plane.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Chọn đúng route theo longest prefix match, AD, metric.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Dùng static, default, floating, blackhole route.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích VRRP.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="../../../04-ip-addressing/export/lessons/4.3-subnetting-ip-planning.html">Bài 4.3</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<p><strong>Control plane</strong> xây <strong>RIB</strong> từ connected, static, giao thức động. <strong>Data plane</strong> tra <strong>FIB</strong> và bảng láng giềng, đóng frame L2 mới, giảm TTL/Hop Limit.</p>
+<p>Thứ tự quyết định:</p>
+<ol>
+<li>Với các nguồn cùng đưa <strong>một prefix</strong>: AD (route preference) thấp nhất được cài; cùng giao thức thì metric thấp nhất; bằng nhau thì ECMP.</li>
+<li>Khi chuyển tiếp: <strong>prefix dài nhất</strong> khớp đích thắng, bất kể AD hay metric của prefix ngắn hơn.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Nguồn (quy ước Cisco/FRR)</th>
+<th>AD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connected</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Static</td>
+<td>1</td>
+</tr>
+<tr>
+<td>eBGP</td>
+<td>20</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>110</td>
+</tr>
+<tr>
+<td>IS-IS</td>
+<td>115</td>
+</tr>
+<tr>
+<td>iBGP</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<p>Linux không có AD: mỗi route có <code>metric</code>, giao thức định tuyến tự chọn trước khi ghi vào kernel.</p>
+<ul>
+<li><strong>Recursive lookup:</strong> next-hop không nằm trên link nối trực tiếp thì tra tiếp next-hop.</li>
+<li><strong>Floating static:</strong> static có AD/metric cao, chỉ lên khi route chính mất. Static chỉ biết link <strong>của mình</strong> down; lỗi ở xa cần theo dõi (BFD, track).</li>
+<li><strong>Blackhole:</strong> đặt cho prefix gộp, để gói tới phần chưa dùng bị bỏ thay vì đi vòng theo default.</li>
+<li><strong>Đường về:</strong> mỗi chiều được định tuyến độc lập.</li>
+</ul>
+<p><strong>FHRP:</strong> host chỉ có một gateway. <strong>VRRPv3</strong> (RFC 9568, IPv4 và IPv6): nhóm router chia sẻ địa chỉ ảo và MAC ảo (<code>00:00:5e:00:01:VRID</code>, IPv6 <code>00:00:5e:00:02:VRID</code>); master gửi advertisement, backup im; mất vài chu kỳ thì backup lên, gửi gratuitous ARP / NA. Priority cao thắng; <strong>preempt</strong> cho router ưu tiên cao giành lại; <strong>tracking</strong> hạ priority khi uplink chết. HSRP (Cisco) tương tự; GLBP thêm chia tải.</p>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<p><a href="../../implementations/topo_routers.sh"><code>topo_routers.sh</code></a>: <code>h1 — LAN — {r1, r2} — r3 — h2</code>, có link <code>r1–r2</code>.</p>
+<h2 id="6-lệnh">6. Lệnh</h2>
+<pre><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.51.3.10
+ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.51.3.0/24<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.51.13.2<span class="w"> </span>metric<span class="w"> </span><span class="m">10</span>
+ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.51.3.0/24<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.51.12.2<span class="w"> </span>metric<span class="w"> </span><span class="m">200</span><span class="w">    </span><span class="c1"># floating</span>
+ip<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>blackhole<span class="w"> </span><span class="m">10</span>.51.0.0/16
+ip<span class="w"> </span>-6<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span>fd00:51:13::2
+</code></pre>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Gateway dự phòng đôi ở distribution.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Robot nhiều uplink: metric quyết định đường ra; kiểm <code>ip route</code> sau khi cắm 4G.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đi được một chiều</td>
+<td>thiếu return route</td>
+</tr>
+<tr>
+<td>TTL exceeded</td>
+<td>loop, thường do summary/default không có blackhole</td>
+</tr>
+<tr>
+<td>Floating route không lên</td>
+<td>link vẫn up, lỗi ở xa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li><code>/24</code> qua OSPF và <code>/16</code> static cùng khớp đích: chọn gì?</li>
+<li>Vì sao VRRP cần gratuitous ARP khi chuyển master?</li>
+<li>Hai router cùng tưởng mình là master: nguyên nhân thường gặp?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>RFC 1812, RFC 9568.</p>
+
+</body>
+</html>

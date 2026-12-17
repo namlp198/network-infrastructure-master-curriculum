@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB-01-02 — RTT theo kích thước gói: nhìn thấy serialization delay</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="lab-01-02--rtt-theo-kích-thước-gói-nhìn-thấy-serialization-delay">LAB-01-02 — RTT theo kích thước gói: nhìn thấy serialization delay</h1>
+<blockquote>
+<p><strong>Module:</strong> M01 · <strong>Loại:</strong> Core · <strong>Bài liên quan:</strong> <a href="../lessons/1.4-performance-fundamentals.html">1.4</a> · <strong>Thời lượng:</strong> 2–3 giờ</p>
+</blockquote>
+<h2 id="1-mục-tiêu">1. Mục tiêu</h2>
+<p>Đo RTT ở nhiều kích thước, suy ra tốc độ của link chậm nhất từ độ dốc.</p>
+<h2 id="2-yêu-cầu-môi-trường">2. Yêu cầu môi trường</h2>
+<p>Linux/WSL2, <code>sudo</code>, <code>tc</code> (netem), Python ≥ 3.10.</p>
+<h2 id="3-topology-và-ip-plan">3. Topology và IP plan</h2>
+<p><a href="../../implementations/topo2.sh"><code>topo2.sh</code></a>: <code>nilab-a</code> <code>10.10.1.1</code> / <code>fd00:10:1::1</code> ↔ <code>nilab-b</code> <code>10.10.1.2</code> / <code>fd00:10:1::2</code>, netem bóp 10 Mbit/s ở <strong>mỗi đầu</strong>.</p>
+<h2 id="4-các-bước-thực-hiện">4. Các bước thực hiện</h2>
+<pre><code><span class="nb">cd</span><span class="w"> </span><span class="m">01</span>-network-fundamentals/implementations
+sudo<span class="w"> </span>bash<span class="w"> </span>topo2.sh<span class="w"> </span>up<span class="w"> </span>10mbit
+<span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">400</span><span class="w"> </span><span class="m">700</span><span class="w"> </span><span class="m">1000</span><span class="w"> </span><span class="m">1400</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>nilab-a<span class="w"> </span>ping<span class="w"> </span>-M<span class="w"> </span><span class="k">do</span><span class="w"> </span>-c<span class="w"> </span><span class="m">15</span><span class="w"> </span>-i<span class="w"> </span><span class="m">0</span>.05<span class="w"> </span>-s<span class="w"> </span><span class="nv">$s</span><span class="w"> </span><span class="m">10</span>.10.1.2
+<span class="k">done</span><span class="w"> </span>&gt;<span class="w"> </span>ping.txt
+</code></pre>
+<ol>
+<li>Trước khi đo, tính: gói dài thêm 1000 byte thì RTT ở 10 Mbit/s tăng bao nhiêu ms? (Nhớ có hai chiều.)</li>
+<li>Viết <code>lab-01-02/pingfit.py</code> theo <code>test_pingfit.py</code>.</li>
+</ol>
+<pre><code><span class="nb">cd</span><span class="w"> </span>lab-01-02<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_pingfit<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>pingfit.py<span class="w"> </span>&lt;<span class="w"> </span>../ping.txt
+</code></pre>
+<ol start="3">
+<li>Giải thích vì sao dùng RTT <strong>nhỏ nhất</strong> mà không dùng trung bình.</li>
+<li>Lặp với 100 Mbit/s và 1 Gbit/s (bỏ netem). Ở tốc độ nào phép đo hết tin được, vì sao?</li>
+</ol>
+<h2 id="5-tạo-lỗi-có-chủ-đích-và-chẩn-đoán">5. Tạo lỗi có chủ đích và chẩn đoán</h2>
+<ul>
+<li><code>up 10mbit 20ms</code>: độ dốc và hệ số chặn đổi thế nào?</li>
+<li>Bơm tải nền (<code>ping -f -s 1400</code> từ phiên khác) rồi đo lại: thành phần nào của trễ đang tăng?</li>
+<li><code>ping -M do -s 1473</code>: đọc thông báo lỗi và tính MTU.</li>
+</ul>
+<h2 id="6-kết-quả-kỳ-vọng">6. Kết quả kỳ vọng</h2>
+<p>Một lần chạy tham khảo trên WSL2 (10 Mbit/s): độ dốc khoảng 1,63 µs/byte, ước lượng 9,8 Mbit/s, so với lý thuyết 1,6 µs/byte. Số của bạn sẽ lệch.</p>
+<h2 id="7-tiêu-chí-đạt">7. Tiêu chí đạt</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> 4 test đạt; ước lượng lệch tốc độ netem dưới 10% và giải thích được sai số.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Tách được phần serialization với propagation (netem delay).</li>
+</ul>
+<h2 id="8-lỗi-thường-gặp">8. Lỗi thường gặp</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Độ dốc gần 0</td>
+<td>chưa bật netem</td>
+<td><code>tc qdisc show</code> trong namespace</td>
+</tr>
+<tr>
+<td>Tốc độ ra gấp đôi/một nửa</td>
+<td>tính sai số lần serialize</td>
+<td>đếm lại số chặng bị bóp</td>
+</tr>
+<tr>
+<td>RTT đầu rất lớn</td>
+<td>ARP</td>
+<td>bỏ gói đầu, hoặc dùng min</td>
+</tr>
+</tbody>
+</table>
+<p>Đường thật qua switch store-and-forward serialize nhiều lần: truyền số lần vào tham số <code>pingfit.py</code>.</p>
+<h2 id="9-sản-phẩm-nộp">9. Sản phẩm nộp</h2>
+<p>Practice lab: <code>ping.txt</code>, <code>pingfit.py</code>, <code>notes.md</code> có dự đoán và số đo. Dọn: <code>sudo bash topo2.sh down</code>.</p>
+
+</body>
+</html>

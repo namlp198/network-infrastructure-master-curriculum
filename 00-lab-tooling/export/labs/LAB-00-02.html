@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB-00-02 — Capture bằng `tcpdump -e` và tự giải mã frame</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="lab-00-02--capture-bằng-tcpdump--e-và-tự-giải-mã-frame">LAB-00-02 — Capture bằng <code>tcpdump -e</code> và tự giải mã frame</h1>
+<blockquote>
+<p><strong>Module:</strong> M00 · <strong>Loại:</strong> Core · <strong>Cần:</strong> <a href="LAB-00-01.html">LAB-00-01</a> · <strong>Bài liên quan:</strong> <a href="../lessons/0.3-cong-cu-quan-sat.html">0.3</a> · <strong>Thời lượng:</strong> 4–5 giờ</p>
+</blockquote>
+<h2 id="1-mục-tiêu">1. Mục tiêu</h2>
+<p>Ping giữa các namespace, bắt gói và thấy cả địa chỉ MAC; sau đó tự viết bộ đọc pcap + giải mã header để hiểu Wireshark đang làm gì.</p>
+<h2 id="2-yêu-cầu-môi-trường">2. Yêu cầu môi trường</h2>
+<p><code>tcpdump</code>, Python ≥ 3.10. Phần viết mã và test chạy được trên mọi hệ điều hành; phần capture cần Linux/WSL2.</p>
+<h2 id="3-topology-và-ip-plan">3. Topology và IP plan</h2>
+<p>Như <a href="LAB-00-01.html">LAB-00-01</a>.</p>
+<h2 id="4-các-bước-thực-hiện">4. Các bước thực hiện</h2>
+<p><strong>Bước 1 — Capture.</strong> Terminal 1:</p>
+<pre><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>nilab-h1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-w<span class="w"> </span>/tmp/l2.pcap
+</code></pre>
+<p>Terminal 2 (xóa bảng neighbor để thấy lại ARP/ND):</p>
+<pre><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>nilab-h1<span class="w"> </span>neigh<span class="w"> </span>flush<span class="w"> </span>all
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>nilab-h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">10</span>.10.0.12
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>nilab-h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>fd00:10::12
+</code></pre>
+<p>Chạy <code>ip -n nilab-h1 neigh</code> ngay sau <code>flush</code> và sau khi ping; ghi lại mục nào xuất hiện và trạng thái của nó.</p>
+<p>Dừng tcpdump (Ctrl+C), đọc lại: <code>tcpdump -r /tmp/l2.pcap -e -nn</code>. Ghi lại: MAC đích của ARP request và của Neighbor Solicitation; vì sao khác nhau.</p>
+<p><strong>Bước 2 — Viết <code>implementations/lab-00-02/l2parse.py</code></strong> (chỉ thư viện chuẩn):</p>
+<table>
+<thead>
+<tr>
+<th>Hàm</th>
+<th>Yêu cầu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read_pcap(path)</code></td>
+<td>Sinh <code>(timestamp, frame)</code>; hỗ trợ cả hai thứ tự byte; <code>ValueError</code> nếu không phải pcap cổ điển hoặc linktype ≠ Ethernet</td>
+</tr>
+<tr>
+<td><code>parse_frame(data)</code></td>
+<td>Dict <code>dst_mac, src_mac, ethertype, vlan, pcp, proto, src, dst</code>; <code>proto</code> ∈ <code>arp, icmp, icmpv6, tcp, udp, other</code>; <code>ValueError</code> nếu bị cắt</td>
+</tr>
+<tr>
+<td><code>matches_icmp_or_arp(pkt)</code></td>
+<td>Tương đương display filter <code>icmp || icmpv6 || arp</code></td>
+</tr>
+</tbody>
+</table>
+<p>IPv6 có thể chèn extension header trước ICMPv6 (ví dụ gói MLD dùng Hop-by-Hop); phải đi qua chuỗi <code>Next Header</code>.</p>
+<pre><code><span class="nb">cd</span><span class="w"> </span><span class="m">00</span>-lab-tooling/implementations/lab-00-02
+<span class="nv">PYTHONPATH</span><span class="o">=</span>../common<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>-v<span class="w"> </span>test_l2parse
+</code></pre>
+<p><strong>Bước 3 — Đối chiếu.</strong> Chạy bộ giải mã trên <code>/tmp/l2.pcap</code>, đếm theo <code>proto</code>, so với Wireshark/tshark:</p>
+<pre><code>tshark<span class="w"> </span>-r<span class="w"> </span>/tmp/l2.pcap<span class="w"> </span>-Y<span class="w"> </span><span class="s2">"icmp || icmpv6 || arp"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l
+</code></pre>
+<p>Hai số phải bằng nhau. Nếu lệch, tìm đúng gói gây lệch và giải thích.</p>
+<h2 id="5-tạo-lỗi-có-chủ-đích">5. Tạo lỗi có chủ đích</h2>
+<ol>
+<li>Capture bằng <code>-i any</code> thay vì <code>-i eth0</code> rồi chạy bộ giải mã: lỗi gì, vì sao?</li>
+<li>Capture với <code>-s 40</code> (snaplen) và giải thích cái gì bị mất.</li>
+<li>Capture trên <code>nilab-h3</code> trong lúc h1 ping h2: thấy gói nào, không thấy gói nào? Vì sao bridge không gửi unicast đến h3?</li>
+</ol>
+<h2 id="6-kết-quả-kỳ-vọng">6. Kết quả kỳ vọng</h2>
+<p>Thấy ARP (IPv4), NS/NA (IPv6), echo request/reply. Ngoài ra thường có MLD và Router Solicitation do kernel tự phát.</p>
+<h2 id="7-tiêu-chí-đạt">7. Tiêu chí đạt</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> 10 test đạt.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Số đếm khớp tshark.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Trả lời được ba câu ở mục 5.</li>
+</ul>
+<h2 id="8-lỗi-thường-gặp">8. Lỗi thường gặp</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không thấy ARP</td>
+<td>Neighbor còn trong cache</td>
+<td><code>ip neigh flush all</code></td>
+</tr>
+<tr>
+<td><code>linktype 113/276 không phải Ethernet</code></td>
+<td>Capture trên <code>any</code></td>
+<td>chỉ định interface</td>
+</tr>
+<tr>
+<td><code>tcpdump: ... Permission denied</code> khi ghi tệp</td>
+<td>tcpdump hạ quyền xuống user khác</td>
+<td>ghi vào <code>/tmp</code> hoặc thêm <code>-Z root</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-sản-phẩm-nộp">9. Sản phẩm nộp</h2>
+<p><code>l2parse.py</code>, kết quả test, tệp capture, ghi chú mục 5.</p>
+
+</body>
+</html>

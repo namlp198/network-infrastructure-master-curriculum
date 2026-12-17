@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2.6 — Application protocols và TLS fundamentals</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-26--application-protocols-và-tls-fundamentals">Bài 2.6 — Application protocols và TLS fundamentals</h1>
+<blockquote>
+<p><strong>Module:</strong> M02 · <strong>Thời lượng gợi ý:</strong> 3–4 giờ
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 2.6 · <strong>Lab:</strong> <a href="../labs/LAB-02-03.html">LAB-02-03</a>, <a href="../labs/LAB-02-06.html">LAB-02-06</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Đa số sự cố người dùng thấy nằm ở đây: tên không phân giải, không nhận địa chỉ, chứng chỉ không được tin.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Theo một truy vấn DNS qua phân cấp và cache.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Mô tả DHCP DORA.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> So sánh HTTP/1.1, HTTP/2, HTTP/3.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích chuỗi chứng chỉ, SAN và bắt tay TLS 1.3.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="2.5-transport-layer-tcp-udp-quic.html">Bài 2.5</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<h3 id="41-dns">4.1 DNS</h3>
+<p>Máy hỏi <strong>đệ quy</strong> resolver (&quot;trả lời trọn cho tôi&quot;); resolver hỏi <strong>lặp</strong> root → TLD → authoritative. Câu trả lời được cache theo TTL, nên đổi bản ghi không có hiệu lực ngay. Bản ghi: <code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>NS</code>, <code>PTR</code>, <code>TXT</code>, <code>SRV</code>. Header: ID, cờ QR, AA, TC, RD, RA, RCODE (<code>NXDOMAIN</code> = 3). Port 53 UDP và TCP (khi bị cắt, cờ TC, hoặc zone transfer). DoT (853) và DoH (443) mã hóa đoạn client–resolver.</p>
+<h3 id="42-dhcpv4">4.2 DHCPv4</h3>
+<p>Discover (broadcast) → Offer → Request (broadcast, để server khác biết) → Ack. UDP 67 (server), 68 (client). Khác VLAN cần <strong>relay</strong>. Gia hạn ở khoảng nửa thời gian thuê bằng Request unicast.</p>
+<h3 id="43-http">4.3 HTTP</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Vận chuyển</th>
+<th>Ghép luồng</th>
+<th>Nghẽn đầu hàng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP/1.1</td>
+<td>TCP</td>
+<td>một yêu cầu một lúc mỗi kết nối (thực tế)</td>
+<td>ở HTTP</td>
+</tr>
+<tr>
+<td>HTTP/2</td>
+<td>TCP</td>
+<td>nhiều stream</td>
+<td>ở TCP khi mất gói</td>
+</tr>
+<tr>
+<td>HTTP/3</td>
+<td>QUIC/UDP</td>
+<td>nhiều stream</td>
+<td>chỉ trong stream bị mất</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-tls-13-và-x509">4.4 TLS 1.3 và X.509</h3>
+<p>Bắt tay 1-RTT: ClientHello (kèm key share, SNI, ALPN) → ServerHello, rồi certificate và Finished đã mã hóa → Finished của client. SNI ở ClientHello vẫn đọc được (trừ khi dùng ECH).</p>
+<p>Chuỗi tin cậy: <strong>Root CA</strong> (nằm sẵn trong kho tin cậy) ký <strong>Intermediate</strong>, Intermediate ký <strong>Leaf</strong>. Server phải gửi leaf kèm intermediate. Client kiểm: chữ ký, thời hạn (đồng hồ sai là lỗi), mục đích sử dụng, và tên truy cập có trong <strong>SAN</strong> (CN không còn được dùng).</p>
+<h3 id="45-các-giao-thức-khác">4.5 Các giao thức khác</h3>
+<table>
+<thead>
+<tr>
+<th>Giao thức</th>
+<th>Port thường dùng</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH</td>
+<td>TCP 22</td>
+<td>shell, khóa công khai, <code>-L</code> (forward cổng local), <code>-R</code> (ngược)</td>
+</tr>
+<tr>
+<td>SMTP / IMAP</td>
+<td>25, 587 / 143, 993</td>
+<td>gửi / đọc thư</td>
+</tr>
+<tr>
+<td>NTP</td>
+<td>UDP 123</td>
+<td>đồng bộ giờ</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td>UDP 161, trap 162</td>
+<td>giám sát; dùng v3 để có xác thực, mã hóa</td>
+</tr>
+<tr>
+<td>MQTT</td>
+<td>TCP 1883, TLS 8883</td>
+<td>publish/subscribe qua broker</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<p>Mở một trang web: DHCP (đã có địa chỉ) → ARP gateway → DNS → TCP → TLS → HTTP.</p>
+<h2 id="6-lệnh">6. Lệnh</h2>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Cho biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dig +trace example.com</code></td>
+<td>đi từng cấp DNS</td>
+</tr>
+<tr>
+<td><code>resolvectl status</code></td>
+<td>resolver đang dùng</td>
+</tr>
+<tr>
+<td><code>curl -v --cacert ca.crt https://host</code></td>
+<td>TLS và HTTP</td>
+</tr>
+<tr>
+<td><code>openssl s_client -connect host:443 -servername host</code></td>
+<td>chuỗi chứng chỉ</td>
+</tr>
+<tr>
+<td><code>openssl x509 -in c.crt -noout -text</code></td>
+<td>SAN, hạn, issuer</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>DNS nội bộ, CA nội bộ (M08).</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Robot mất mạng vẫn phải chạy: đừng phụ thuộc DNS công cộng; giữ giờ đúng để chứng chỉ hợp lệ.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping IP được, tên không</td>
+<td>DNS</td>
+</tr>
+<tr>
+<td>Địa chỉ <code>169.254.x.x</code></td>
+<td>không nhận được DHCP</td>
+</tr>
+<tr>
+<td><code>unable to get local issuer certificate</code></td>
+<td>thiếu intermediate hoặc chưa tin root</td>
+</tr>
+<tr>
+<td><code>certificate is not yet valid</code></td>
+<td>đồng hồ sai</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>Vì sao đổi bản ghi DNS xong một số máy vẫn thấy IP cũ?</li>
+<li>Vì sao DHCP Request đầu tiên vẫn là broadcast?</li>
+<li>Truy cập bằng IP nhưng chứng chỉ chỉ có tên DNS trong SAN: chuyện gì xảy ra?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>RFC 1034/1035, RFC 2131 (DHCP), RFC 8446 (TLS 1.3), RFC 5280 (X.509), RFC 9114 (HTTP/3).</p>
+
+</body>
+</html>
