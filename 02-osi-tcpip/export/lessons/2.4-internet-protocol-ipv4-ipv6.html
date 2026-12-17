@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2.4 — Internet Protocol (IPv4 và IPv6)</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-24--internet-protocol-ipv4-và-ipv6">Bài 2.4 — Internet Protocol (IPv4 và IPv6)</h1>
+<blockquote>
+<p><strong>Module:</strong> M02 · <strong>Thời lượng gợi ý:</strong> 3–4 giờ
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 2.4 · <strong>Lab:</strong> <a href="../labs/LAB-02-05.html">LAB-02-05</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>&quot;SSH vào được nhưng gõ <code>ls</code> thư mục lớn thì treo&quot;: gói nhỏ qua, gói lớn biến mất. Đây là lỗi MTU, và chỉ hiểu được khi biết header IP.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Đọc header IPv4 và IPv6.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích vai trò của ICMP/ICMPv6.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Tính MSS từ MTU; giải thích phân mảnh và PMTUD.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="2.2-tcp-ip-model-va-qua-trinh-dong-goi.html">Bài 2.2</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<h3 id="41-header">4.1 Header</h3>
+<table>
+<thead>
+<tr>
+<th>IPv4 (20–60 byte)</th>
+<th>IPv6 (40 byte cố định)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version, IHL</td>
+<td>Version</td>
+</tr>
+<tr>
+<td>DSCP, ECN</td>
+<td>Traffic Class</td>
+</tr>
+<tr>
+<td>Total Length</td>
+<td>Payload Length</td>
+</tr>
+<tr>
+<td>Identification, Flags (DF, MF), Fragment Offset</td>
+<td>chuyển sang extension header Fragment</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Hop Limit</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Next Header</td>
+</tr>
+<tr>
+<td>Header Checksum</td>
+<td>không có</td>
+</tr>
+<tr>
+<td>Source, Destination (4 byte)</td>
+<td>Source, Destination (16 byte)</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Flow Label</td>
+</tr>
+</tbody>
+</table>
+<p>IPv6 bỏ checksum vì tầng link và transport đã kiểm tra (UDP bắt buộc checksum trên IPv6), giúp router không phải tính lại mỗi chặng. Router IPv6 không phân mảnh: gói quá lớn bị bỏ và nguồn được báo.</p>
+<h3 id="42-icmp">4.2 ICMP</h3>
+<table>
+<thead>
+<tr>
+<th>Ý nghĩa</th>
+<th>ICMPv4 (type/code)</th>
+<th>ICMPv6 type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Echo request / reply</td>
+<td>8 / 0</td>
+<td>128 / 129</td>
+</tr>
+<tr>
+<td>Destination Unreachable</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Cần phân mảnh nhưng có DF / Packet Too Big</td>
+<td>3/4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Time Exceeded</td>
+<td>11</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Router Solicitation / Advertisement</td>
+<td>—</td>
+<td>133 / 134</td>
+</tr>
+<tr>
+<td>Neighbor Solicitation / Advertisement</td>
+<td>—</td>
+<td>135 / 136</td>
+</tr>
+</tbody>
+</table>
+<p>Chặn hết ICMPv6 làm hỏng NDP và PMTUD: IPv6 sẽ không chạy đúng (RFC 4890 hướng dẫn lọc).</p>
+<h3 id="43-mtu-mss-pmtud">4.3 MTU, MSS, PMTUD</h3>
+<p>MTU là kích thước packet IP lớn nhất trên một liên kết. MSS là dữ liệu TCP lớn nhất mỗi segment, công bố trong SYN: <code>MTU − 40</code> (IPv4) = 1460, <code>MTU − 60</code> (IPv6) = 1440 với MTU 1500; timestamp lấy thêm 12 byte trong mỗi segment. Jumbo (9000) chỉ dùng được khi <strong>mọi</strong> thiết bị trên đường hỗ trợ.</p>
+<p>PMTUD: nguồn gửi gói có DF (IPv6 luôn như vậy); router không chuyển được thì bỏ và trả ICMP kèm MTU; nguồn giảm kích thước. Nếu firewall nuốt ICMP đó → <strong>PMTU black hole</strong>. Khắc phục: cho qua ICMP cần thiết; MSS clamping ở router/tunnel; PLPMTUD (RFC 8899) tự dò không cần ICMP.</p>
+<p>Phân mảnh IPv4 làm mất một mảnh là mất cả packet, và mảnh sau không có header L4 nên gây khó cho firewall.</p>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<pre><code>h1 ──MTU 1500── router ──MTU 1400── h2
+h1 gửi 1500 byte, DF ──► router bỏ, trả "frag needed, mtu=1400" ──► h1 gửi lại ≤1400
+</code></pre>
+<h2 id="6-lệnh">6. Lệnh</h2>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Tác dụng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping -M do -s 1472 &lt;ip&gt;</code></td>
+<td>gói IPv4 đúng 1500 byte, cấm phân mảnh</td>
+</tr>
+<tr>
+<td><code>ping -6 -s 1452 &lt;ip&gt;</code></td>
+<td>gói IPv6 đúng 1500 byte</td>
+</tr>
+<tr>
+<td><code>ping -t 1 &lt;ip&gt;</code></td>
+<td>TTL 1, xem router đầu trả lời</td>
+</tr>
+<tr>
+<td><code>ip route get &lt;ip&gt;</code></td>
+<td>xem PMTU đã nhớ</td>
+</tr>
+<tr>
+<td><code>tracepath</code> / <code>traceroute</code></td>
+<td>dò đường và MTU</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Kiểm MTU qua VPN, PPPoE; clamp MSS.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>UDP lớn của DDS (point cloud) bị phân mảnh; mất một mảnh mất cả mẫu.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping nhỏ được, tải tệp treo</td>
+<td>PMTU black hole</td>
+</tr>
+<tr>
+<td>Jumbo chỉ chạy giữa một số máy</td>
+<td>một thiết bị còn MTU 1500</td>
+</tr>
+<tr>
+<td><code>Time to live exceeded</code></td>
+<td>vòng định tuyến hoặc TTL quá nhỏ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>MSS qua tunnel MTU 1420 với IPv4 và IPv6?</li>
+<li><code>ping -M do -s 1472</code> thất bại, <code>-s 1372</code> được: MTU đường đi khoảng nào?</li>
+<li>Vì sao <code>-s</code> của ping không phải kích thước packet?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>RFC 791, RFC 8200, RFC 8201 (PMTUD IPv6), RFC 4890.</p>
+
+</body>
+</html>

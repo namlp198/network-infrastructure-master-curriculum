@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 13.2 — ROS 2 Middleware (DDS &amp; Zenoh) dưới góc nhìn Kỹ sư Mạng</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-132--ros-2-middleware-dds--zenoh-dưới-góc-nhìn-kỹ-sư-mạng">Bài 13.2 — ROS 2 Middleware (DDS &amp; Zenoh) dưới góc nhìn Kỹ sư Mạng</h1>
+<blockquote>
+<p><strong>Module:</strong> M13 · <strong>Trạng thái:</strong> khung (cần viết nội dung chi tiết)
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 13.2</p>
+</blockquote>
+<h2 id="phạm-vi-lấy-từ-giáo-trình">Phạm vi (lấy từ giáo trình)</h2>
+<ul>
+<li>Ngăn xếp truyền thông ROS 2: <code>rclcpp/rclpy</code> → <code>rmw</code> (ROS Middleware Interface) → <strong>DDS/RTPS</strong> (<strong>Fast DDS</strong>, <strong>Cyclone DDS</strong>) hoặc <strong>Zenoh</strong> (<strong><code>rmw_zenoh</code></strong> — middleware Tier 1 chính thức từ ROS 2 Kilted, thiết kế tối ưu cho mạng không dây, WAN và đội robot lớn).</li>
+<li>Cơ chế khám phá của DDS-RTPS ở mức gói tin: hai pha <strong>SPDP</strong> (Simple Participant Discovery Protocol — quảng bá sự hiện diện định kỳ qua multicast) và <strong>SEDP</strong> (Simple Endpoint Discovery Protocol — trao đổi toàn bộ thông tin Topic/Type/QoS giữa mọi cặp node qua unicast reliable → gây hiện tượng bùng nổ lưu lượng bình phương <span class="math inline"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>N</mi><mn>2</mn></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span> khi nhiều robot/node chung một miền mạng!).</li>
+<li>Công thức ánh xạ cổng chuẩn của RTPS để viết Firewall Rule không cần mở toang toàn bộ UDP:
+<ul>
+<li>Địa chỉ multicast mặc định: <code>239.255.0.1</code>.</li>
+<li>Cổng cơ sở với <code>PB = 7400</code>, <code>DG = 250</code>: <code>Discovery Multicast Port = 7400 + 250 × domain_id</code> (ví dụ <code>ROS_DOMAIN_ID=0</code> dùng UDP <code>7400</code>, user multicast <code>7401</code>, unicast <code>7410+</code>).</li>
+</ul>
+</li>
+<li>Kiểm soát phạm vi khám phá hiện đại: sử dụng <code>ROS_DOMAIN_ID</code> kết hợp <strong><code>ROS_AUTOMATIC_DISCOVERY_RANGE</code></strong> (<code>SUBNET</code>, <code>LOCALHOST</code>, <code>OFF</code>) và <strong><code>ROS_STATIC_PEERS</code></strong> (thay thế hoàn toàn biến cũ <code>ROS_LOCALHOST_ONLY</code> đã bị deprecated từ ROS 2 Iron).</li>
+<li>Loại bỏ hoàn toàn sự phụ thuộc vào Multicast trên Wi-Fi / khác Subnet / qua VPN bằng 3 kiến trúc chuẩn:
+<ol>
+<li><strong>Fast DDS Discovery Server</strong> (mô hình Client-Server cho khâu khám phá).</li>
+<li><strong>Cyclone DDS Unicast Peer List</strong> (tắt <code>AllowMulticast</code> trong cấu hình XML, ghim chặt <code>&lt;NetworkInterface&gt;</code>).</li>
+<li><strong><code>rmw_zenoh</code> + Zenoh Router (<code>zenohd</code>)</strong>: gom toàn bộ kết nối ngoài robot qua một phiên TCP/QUIC/TLS gọn nhẹ duy nhất, giảm lưu lượng discovery nền trên sóng Wi-Fi (mức giảm phụ thuộc hệ thống, phải tự đo).</li>
+</ol>
+</li>
+<li>Ánh xạ <strong>ROS 2 QoS Profile</strong> sang hành vi thực trên mạng suy hao:
+<ul>
+<li><code>RELIABLE</code> vs <code>BEST_EFFORT</code>: vì sao đặt <code>RELIABLE</code> với <code>KEEP_ALL</code> hoặc <code>depth</code> lớn cho dữ liệu cảm biến tần số cao qua Wi-Fi chập chờn lại gây bão phát lại (retransmission storm) và làm trễ treo toàn bộ hệ thống.</li>
+<li>Sử dụng <code>DEADLINE</code>, <code>LIVELINESS</code> và <code>LIFESPAN</code> để phát hiện dữ liệu quá đát hoặc đứt đường điều khiển.</li>
+</ul>
+</li>
+<li>Xử lý <strong>Message kích thước lớn</strong> (Image, <code>PointCloud2</code>, OccupancyGrid) qua UDP:
+<ul>
+<li>Nguy cơ <strong>IP Fragmentation</strong>: một message 300 KB bị cắt thành hơn 200 mảnh IP <code>1500 byte</code>; chỉ cần rớt <strong>1 mảnh duy nhất</strong> là Kernel hủy cả message. Với khoảng 208 mảnh và loss độc lập 0,5% mỗi mảnh, xác suất mất một message là <code>1 − 0,995^208 ≈ 65%</code> (mô hình đơn giản: chưa tính retry ở lớp MAC, phân mảnh ở lớp DDS và phát lại của <code>RELIABLE</code>).</li>
+<li>Khắc phục: tăng bộ đệm nhận của Linux Kernel (<code>net.core.rmem_max</code>, <code>net.core.rmem_default</code>, <code>ipfrag_high_thresh</code>), cấu hình kích thước fragment/socket buffer trong XML của DDS, bật <strong>Shared Memory / Loaned Messages (Zero-Copy)</strong> cho giao tiếp nội bộ trên cùng máy compute, và tuân thủ nguyên tắc kiến trúc: <strong>không bao giờ đẩy raw point cloud/raw camera qua Wi-Fi offboard</strong> (phải downsample, nén H.264/H.265/WebRTC hoặc chỉ trích xuất bản đồ nhẹ/trạng thái gửi về trạm điều hành).</li>
+</ul>
+</li>
+<li>Gắn nhãn ưu tiên <strong>DSCP</strong> theo từng kênh transport của DDS/Zenoh để liên thông với hàng đợi Linux <code>tc</code> và Wi-Fi WMM (<code>AC_VO</code>/<code>AC_VI</code>).</li>
+<li>Bộ công cụ chẩn đoán chuyên dụng: <code>ros2 doctor --report</code>, <code>ros2 topic hz / bw / delay</code>, <code>ros2 multicast send / receive</code> và trình giải mã <strong>RTPS Dissector</strong> có sẵn trong Wireshark.</li>
+</ul>
+<p><em>Các phần còn lại viết theo <a href="../../../templates/lesson-template.md">mẫu bài học</a>.</em></p>
+
+</body>
+</html>

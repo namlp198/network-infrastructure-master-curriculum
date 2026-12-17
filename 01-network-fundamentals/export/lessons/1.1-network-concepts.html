@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1.1 — Network concepts</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-11--network-concepts">Bài 1.1 — Network concepts</h1>
+<blockquote>
+<p><strong>Module:</strong> M01 · <strong>Thời lượng gợi ý:</strong> 2 giờ
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 1.1 · <strong>Bài sau:</strong> <a href="1.2-network-devices.html">1.2</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>&quot;Mạng hỏng&quot; không chẩn đoán được. Muốn khoanh vùng phải gọi đúng tên: phạm vi nào, ai nói với ai, đi theo hình thái nào, gửi kiểu gì.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân loại mạng theo phạm vi và mô hình giao tiếp.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Vẽ tách sơ đồ vật lý và sơ đồ logic của cùng một mạng.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân biệt unicast, broadcast, multicast, anycast.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích connection-oriented khác connectionless ở đâu.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="../../../00-lab-tooling/export/lessons/0.2-ip-khoi-dong.html">Bài 0.2</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<h3 id="41-phạm-vi">4.1 Phạm vi</h3>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Phạm vi</th>
+<th>Ví dụ</th>
+<th>Ai vận hành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PAN</td>
+<td>vài mét</td>
+<td>Bluetooth tay cầm</td>
+<td>cá nhân</td>
+</tr>
+<tr>
+<td>LAN / WLAN</td>
+<td>phòng, tòa nhà</td>
+<td>switch và AP của văn phòng</td>
+<td>chính tổ chức</td>
+</tr>
+<tr>
+<td>MAN</td>
+<td>thành phố</td>
+<td>metro Ethernet</td>
+<td>thường là nhà mạng</td>
+</tr>
+<tr>
+<td>WAN</td>
+<td>liên vùng</td>
+<td>MPLS, Internet VPN, 4G/5G</td>
+<td>nhà mạng</td>
+</tr>
+</tbody>
+</table>
+<p>Intranet là mạng nội bộ của một tổ chức; extranet mở có kiểm soát cho đối tác; Internet là mạng công cộng nối các hệ tự trị.</p>
+<h3 id="42-vai-trò">4.2 Vai trò</h3>
+<p><em>Node</em> là mọi thiết bị trên mạng; <em>host</em> là node có địa chỉ IP chạy ứng dụng; <em>endpoint</em> là đầu cuối của một phiên. Switch là node nhưng thường không phải endpoint của lưu lượng nó chuyển.</p>
+<p>Client-server: bên phục vụ có địa chỉ ổn định, dễ quản lý, là điểm lỗi và điểm nghẽn. Peer-to-peer: mỗi node vừa hỏi vừa đáp; không có điểm trung tâm nhưng khó kiểm soát. DDS của ROS 2 là peer-to-peer, nên khi nhiều node thì lưu lượng khám phá tăng nhanh (M13).</p>
+<h3 id="43-topology-vật-lý-và-logic">4.3 Topology vật lý và logic</h3>
+<p>Vật lý trả lời <em>dây cắm vào đâu</em>; logic trả lời <em>frame hoặc gói đi theo đường nào</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Hình thái</th>
+<th>Đặc điểm</th>
+<th>Gặp ở đâu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Star</td>
+<td>hỏng một dây chỉ mất một máy; thiết bị giữa là điểm lỗi</td>
+<td>LAN hiện nay</td>
+</tr>
+<tr>
+<td>Bus</td>
+<td>chung môi trường</td>
+<td>Ethernet đồng trục cũ, CAN</td>
+</tr>
+<tr>
+<td>Ring</td>
+<td>có đường vòng dự phòng, cần giao thức cắt vòng</td>
+<td>MRP công nghiệp</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td>nhiều đường</td>
+<td>WAN, spine-leaf (partial mesh)</td>
+</tr>
+<tr>
+<td>Tree / hybrid</td>
+<td>phân tầng</td>
+<td>campus access–distribution–core</td>
+</tr>
+</tbody>
+</table>
+<p>Hub cắm kiểu star (vật lý) nhưng hoạt động như bus (logic). Hai VLAN trên một switch là một star vật lý nhưng hai mạng logic.</p>
+<h3 id="44-kiểu-truyền">4.4 Kiểu truyền</h3>
+<table>
+<thead>
+<tr>
+<th>Kiểu</th>
+<th>Đến ai</th>
+<th>IPv4</th>
+<th>IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unicast</td>
+<td>một</td>
+<td>địa chỉ host</td>
+<td>global/ULA/link-local</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>mọi máy trong L2</td>
+<td><code>255.255.255.255</code>, <code>.255</code> của <code>/24</code></td>
+<td><strong>không có</strong></td>
+</tr>
+<tr>
+<td>Multicast</td>
+<td>các máy đã đăng ký nhóm</td>
+<td><code>224.0.0.0/4</code></td>
+<td><code>ff00::/8</code></td>
+</tr>
+<tr>
+<td>Anycast</td>
+<td>một node gần nhất trong nhiều node cùng địa chỉ</td>
+<td>do định tuyến</td>
+<td>do định tuyến</td>
+</tr>
+</tbody>
+</table>
+<h3 id="45-connection-oriented-và-connectionless">4.5 Connection-oriented và connectionless</h3>
+<p>TCP lập trạng thái trước khi gửi, đánh số, xác nhận, gửi lại. UDP gửi ngay, không hứa gì. &quot;Connectionless&quot; không có nghĩa là &quot;không tin cậy được&quot;: ứng dụng có thể tự thêm xác nhận (QUIC làm vậy trên UDP).</p>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<pre><code>Vật lý:  PC-A ─┐
+         PC-B ─┼─ switch ── router ── Internet
+         AP   ─┘
+
+Logic:   VLAN 10 (PC-A)        ─┐
+         VLAN 20 (PC-B, AP)    ─┴─ router định tuyến giữa hai mạng
+</code></pre>
+<h2 id="6-lệnh">6. Lệnh</h2>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Cho biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip -br link</code></td>
+<td>Interface và trạng thái</td>
+</tr>
+<tr>
+<td><code>ip maddr</code></td>
+<td>Nhóm multicast máy đang tham gia</td>
+</tr>
+<tr>
+<td><code>ss -tun</code></td>
+<td>Phiên TCP/UDP đang mở</td>
+</tr>
+<tr>
+<td><code>bridge link</code></td>
+<td>Interface nào cắm vào bridge nào</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Sơ đồ logic (VLAN, subnet, zone) là tài liệu chính khi gỡ lỗi.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Tách mạng onboard (dây, ổn định) và offboard (không dây, thay đổi); multicast trên Wi-Fi là rủi ro.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân có thể</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cắm đúng dây mà không thấy nhau</td>
+<td>Khác mạng logic (VLAN)</td>
+<td>sơ đồ logic, cấu hình cổng</td>
+</tr>
+<tr>
+<td>Cả mạng chậm sau khi cắm thêm dây</td>
+<td>Vòng L2, broadcast storm</td>
+<td>đếm broadcast, STP (M03)</td>
+</tr>
+<tr>
+<td>Discovery không tìm thấy nhau</td>
+<td>Multicast không qua router/Wi-Fi</td>
+<td>capture ở cả hai đầu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>Vẽ sơ đồ vật lý và logic cho mạng nhà bạn. Chúng khác nhau ở đâu?</li>
+<li>Vì sao IPv6 không cần broadcast mà vẫn tìm được hàng xóm?</li>
+<li>Một switch hỏng làm mất những gì trong topology star?</li>
+<li>Khi nào chọn UDP dù cần dữ liệu đến đủ?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>M02 (đóng gói theo tầng), M03 (switching).</p>
+
+</body>
+</html>

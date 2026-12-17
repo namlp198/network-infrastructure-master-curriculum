@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5.5 — QoS engineering</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-55--qos-engineering">Bài 5.5 — QoS engineering</h1>
+<blockquote>
+<p><strong>Module:</strong> M05 · <strong>Thời lượng gợi ý:</strong> 1 tuần
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 5.5 · <strong>Lab:</strong> <a href="../labs/LAB-05-07.html">LAB-05-07</a>, <a href="../labs/LAB-05-08.html">LAB-05-08</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Một luồng sao lưu làm lệnh điều khiển trễ hàng trăm mili giây. <strong>QoS không sinh thêm băng thông</strong>; nó quyết định gói nào đi trước và gói nào bị bỏ khi nghẽn.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Đọc DSCP, ECN; lập ma trận lớp → DSCP → hàng đợi.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân biệt policing và shaping.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích bufferbloat và AQM.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="../../../03-switching-vlan/export/lessons/3.5-multicast-va-qos-o-layer-2.html">Bài 3.5</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<p><strong>IntServ</strong> đặt trước tài nguyên theo luồng; <strong>DiffServ</strong> đánh dấu theo lớp, mỗi hop tự xử lý (dùng phổ biến).</p>
+<p>Byte ToS / Traffic Class = <strong>DSCP (6 bit)</strong> + <strong>ECN (2 bit)</strong>; <code>ToS = DSCP &lt;&lt; 2</code>.</p>
+<table>
+<thead>
+<tr>
+<th>PHB</th>
+<th>DSCP</th>
+<th>ToS hex</th>
+<th>Dùng (tham khảo RFC 4594)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS0/DF</td>
+<td>0</td>
+<td>0x00</td>
+<td>best effort</td>
+</tr>
+<tr>
+<td>CS1</td>
+<td>8</td>
+<td>0x20</td>
+<td>tải nền ưu tiên thấp</td>
+</tr>
+<tr>
+<td>AF21</td>
+<td>18</td>
+<td>0x48</td>
+<td>dữ liệu độ trễ thấp</td>
+</tr>
+<tr>
+<td>AF41</td>
+<td>34</td>
+<td>0x88</td>
+<td>video hội nghị</td>
+</tr>
+<tr>
+<td>CS6</td>
+<td>48</td>
+<td>0xc0</td>
+<td>điều khiển mạng</td>
+</tr>
+<tr>
+<td>EF</td>
+<td>46</td>
+<td>0xb8</td>
+<td>thời gian thực</td>
+</tr>
+</tbody>
+</table>
+<p><code>AFxy</code>: lớp x (1–4), mức ưu tiên bỏ y (1–3); DSCP = 8x + 2y.</p>
+<p><strong>Trust boundary:</strong> đánh dấu lại ở biên; không tin dấu từ máy người dùng.</p>
+<p><strong>Lập lịch:</strong> FIFO; WFQ/DRR chia phần; <strong>priority/LLQ</strong> đi trước mọi thứ, phải có trần kẻo bỏ đói lớp khác.</p>
+<p><strong>Token bucket:</strong> <strong>policing</strong> bỏ hoặc hạ dấu gói vượt ngưỡng ngay; <strong>shaping</strong> giữ lại trong hàng đợi, thêm trễ, ít mất.</p>
+<p><strong>Bufferbloat:</strong> buffer lớn kiểu FIFO đầy lên làm trễ tăng. Trễ hàng đợi ≈ số byte chờ / tốc độ: 1000 gói 1500 byte ở 10 Mbit/s ≈ 1,2 giây. <strong>AQM:</strong> RED/WRED, <strong>CoDel</strong>, <strong>fq_codel</strong> (mỗi luồng một hàng + CoDel, RFC 8290), <strong>CAKE</strong>. ECN đánh dấu thay vì bỏ.</p>
+<p>Quản lý hàng đợi chỉ có tác dụng <strong>ở điểm nghẽn</strong>: muốn điều khiển buffer của modem thì shape thấp hơn băng thông thật một chút.</p>
+<p>Đầu-cuối: sao DSCP ra header ngoài của tunnel; ánh xạ DSCP ↔ PCP ↔ WMM.</p>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<pre><code>h1 ──── r ──10 Mbit/s──► h2
+           ▲ hàng đợi hình thành ở egress này
+</code></pre>
+<h2 id="6-lệnh">6. Lệnh</h2>
+<pre><code>tc<span class="w"> </span>qdisc<span class="w"> </span>replace<span class="w"> </span>dev<span class="w"> </span>r2<span class="w"> </span>root<span class="w"> </span>netem<span class="w"> </span>rate<span class="w"> </span>10mbit<span class="w"> </span>limit<span class="w"> </span><span class="m">1000</span>
+tc<span class="w"> </span>qdisc<span class="w"> </span>replace<span class="w"> </span>dev<span class="w"> </span>r2<span class="w"> </span>root<span class="w"> </span>handle<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>htb<span class="w"> </span>default<span class="w"> </span><span class="m">20</span>
+tc<span class="w"> </span>class<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>r2<span class="w"> </span>parent<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>classid<span class="w"> </span><span class="m">1</span>:1<span class="w"> </span>htb<span class="w"> </span>rate<span class="w"> </span>10mbit
+tc<span class="w"> </span>class<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>r2<span class="w"> </span>parent<span class="w"> </span><span class="m">1</span>:1<span class="w"> </span>classid<span class="w"> </span><span class="m">1</span>:10<span class="w"> </span>htb<span class="w"> </span>rate<span class="w"> </span>2mbit<span class="w"> </span>ceil<span class="w"> </span>3mbit<span class="w"> </span>prio<span class="w"> </span><span class="m">0</span>
+tc<span class="w"> </span>class<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>r2<span class="w"> </span>parent<span class="w"> </span><span class="m">1</span>:1<span class="w"> </span>classid<span class="w"> </span><span class="m">1</span>:20<span class="w"> </span>htb<span class="w"> </span>rate<span class="w"> </span>8mbit<span class="w"> </span>ceil<span class="w"> </span>10mbit<span class="w"> </span>prio<span class="w"> </span><span class="m">1</span>
+tc<span class="w"> </span>filter<span class="w"> </span>add<span class="w"> </span>dev<span class="w"> </span>r2<span class="w"> </span>parent<span class="w"> </span><span class="m">1</span>:<span class="w"> </span>protocol<span class="w"> </span>ip<span class="w"> </span>u32<span class="w"> </span>match<span class="w"> </span>ip<span class="w"> </span>tos<span class="w"> </span>0xb8<span class="w"> </span>0xfc<span class="w"> </span>flowid<span class="w"> </span><span class="m">1</span>:10
+tc<span class="w"> </span>-s<span class="w"> </span>class<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>r2
+</code></pre>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Voice vào lớp ưu tiên có trần.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Uplink Wi-Fi/4G của robot: shape tại robot, ưu tiên lệnh và telemetry.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QoS &quot;không tác dụng&quot;</td>
+<td>hàng đợi nằm ở thiết bị khác</td>
+</tr>
+<tr>
+<td>Lớp thấp đứng hẳn</td>
+<td>priority không trần</td>
+</tr>
+<tr>
+<td>Dấu mất dọc đường</td>
+<td>bị re-mark hoặc tunnel không sao</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>ToS của AF31?</li>
+<li>Vì sao policing làm TCP chịu mất theo cụm?</li>
+<li>Buffer 500 gói ở 2 Mbit/s thêm trễ tối đa bao nhiêu?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>RFC 2474, 3246, 2597, 4594, 8290.</p>
+
+</body>
+</html>

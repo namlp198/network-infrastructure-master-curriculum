@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 1.2 — Network devices</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-12--network-devices">Bài 1.2 — Network devices</h1>
+<blockquote>
+<p><strong>Module:</strong> M01 · <strong>Thời lượng gợi ý:</strong> 2 giờ
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 1.2 · <strong>Lab:</strong> <a href="../labs/LAB-01-01.html">LAB-01-01</a>, <a href="../labs/LAB-01-05.html">LAB-01-05</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Hộp &quot;router Wi-Fi&quot; ở nhà gộp router, switch, AP, firewall, DHCP và đôi khi modem. Không tách được vai trò thì không biết lỗi nằm ở phần nào.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Nói được mỗi thiết bị đọc đến tầng nào và quyết định dựa trên gì.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Xác định ranh giới broadcast domain và collision domain.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân biệt switch L2, switch L3, router, AP, firewall.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Chọn đúng cách lấy bản sao lưu lượng: SPAN hay TAP.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="1.1-network-concepts.html">Bài 1.1</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<h3 id="41-bảng-ranh-giới-chức-năng">4.1 Bảng ranh giới chức năng</h3>
+<table>
+<thead>
+<tr>
+<th>Thiết bị</th>
+<th>Tầng</th>
+<th>Quyết định dựa trên</th>
+<th>Chia broadcast domain?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeater / hub</td>
+<td>1</td>
+<td>không quyết định, phát lại mọi cổng</td>
+<td>không</td>
+</tr>
+<tr>
+<td>Bridge / switch L2</td>
+<td>2</td>
+<td>MAC đích + bảng MAC, VLAN</td>
+<td>chỉ theo VLAN</td>
+</tr>
+<tr>
+<td>Switch L3</td>
+<td>2–3</td>
+<td>MAC trong VLAN, IP giữa VLAN (bằng phần cứng)</td>
+<td>có</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>3</td>
+<td>IP đích + bảng định tuyến</td>
+<td>có</td>
+</tr>
+<tr>
+<td>Firewall</td>
+<td>3–7</td>
+<td>chính sách và trạng thái phiên</td>
+<td>tùy chế độ</td>
+</tr>
+<tr>
+<td>AP</td>
+<td>1–2</td>
+<td>cầu nối 802.11 ↔ 802.3</td>
+<td>không (mỗi SSID gắn một VLAN)</td>
+</tr>
+<tr>
+<td>Load balancer / reverse proxy</td>
+<td>4 / 7</td>
+<td>cổng / nội dung HTTP, sức khỏe backend</td>
+<td>không liên quan</td>
+</tr>
+</tbody>
+</table>
+<p>Reverse proxy <strong>kết thúc</strong> phiên của client rồi mở phiên khác tới server; switch và router thì không.</p>
+<h3 id="42-nic">4.2 NIC</h3>
+<p>NIC đóng khung, tính FCS, gắn MAC. Nhiều NIC còn gộp/tách segment (TSO/GSO/GRO, xem LAB-00-03) và gắn timestamp phần cứng (M11).</p>
+<h3 id="43-switch-học-mac">4.3 Switch học MAC</h3>
+<p>Nhận frame → ghi <code>MAC nguồn → cổng vào</code> → tra MAC đích → có thì gửi đúng cổng, không có thì <strong>flood</strong> trong VLAN. Vì thế bắt gói ở một cổng switch thường không thấy unicast của máy khác.</p>
+<h3 id="44-default-gateway">4.4 Default gateway</h3>
+<p>Máy chỉ gửi qua gateway khi đích khác mạng. Gateway sai vẫn ping được hàng xóm — dấu hiệu khoanh vùng nhanh.</p>
+<h3 id="45-ap-và-wlc">4.5 AP và WLC</h3>
+<p>AP đứng riêng (autonomous) tự cấu hình. Với WLC, AP được quản lý tập trung; dữ liệu có thể đi tập trung về WLC hoặc đổ ra tại chỗ, ảnh hưởng đường đi và điểm nghẽn.</p>
+<h3 id="46-modem-và-media-converter">4.6 Modem và media converter</h3>
+<p>Modem điều chế tín hiệu cho môi trường của nhà mạng (DSL, cáp, di động). Media converter chỉ đổi môi trường (đồng ↔ quang), không hiểu địa chỉ; hỏng hoặc mất link một phía có thể không truyền sang phía kia nên cổng switch vẫn báo &quot;up&quot;.</p>
+<h3 id="47-lấy-bản-sao-lưu-lượng">4.7 Lấy bản sao lưu lượng</h3>
+<table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Ưu</th>
+<th>Nhược</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPAN / mirror</td>
+<td>có sẵn trên switch quản lý</td>
+<td>có thể rớt gói khi cổng đích quá tải; không giữ frame lỗi; timestamp kém chính xác</td>
+</tr>
+<tr>
+<td>Network TAP</td>
+<td>sao thụ động, đầy đủ</td>
+<td>thêm phần cứng, phải cắt đường dây</td>
+</tr>
+<tr>
+<td>Packet broker</td>
+<td>gom, lọc, chia cho nhiều công cụ</td>
+<td>đắt, dùng ở hạ tầng lớn</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<pre><code>PC ──► switch ──► router/firewall ──► modem ──► nhà mạng
+IP nguồn/đích giữ nguyên qua switch và router (trừ khi NAT);
+MAC nguồn/đích đổi ở mỗi chặng router.
+</code></pre>
+<h2 id="6-lệnh">6. Lệnh</h2>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Cho biết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip route</code></td>
+<td>Default gateway</td>
+</tr>
+<tr>
+<td><code>ip neigh</code></td>
+<td>MAC của hàng xóm và gateway</td>
+</tr>
+<tr>
+<td><code>bridge fdb show br br0</code></td>
+<td>Bảng MAC của Linux bridge</td>
+</tr>
+<tr>
+<td><code>ethtool &lt;if&gt;</code></td>
+<td>Tốc độ, duplex, trạng thái link</td>
+</tr>
+<tr>
+<td><code>traceroute</code> / <code>tracepath</code></td>
+<td>Các router trên đường đi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Thiết bị tách riêng, có dự phòng và quản lý tập trung.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Máy tính trên robot thường vừa là router vừa là firewall giữa mạng onboard và offboard; switch onboard cần nguồn DC và đầu M12.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân có thể</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ping được LAN, không ra ngoài</td>
+<td>gateway sai hoặc router lỗi</td>
+<td><code>ip route</code>, ping gateway</td>
+</tr>
+<tr>
+<td>Capture không thấy lưu lượng máy khác</td>
+<td>switch chỉ gửi đúng cổng</td>
+<td>mirror hoặc TAP</td>
+</tr>
+<tr>
+<td>Mất gói chỉ trong capture</td>
+<td>SPAN quá tải</td>
+<td>so counter cổng</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>Cắm hai router Wi-Fi nối tiếp: có mấy broadcast domain?</li>
+<li>Vì sao MAC đích của gói gửi ra Internet lại là MAC của gateway?</li>
+<li>Khi nào chọn TAP thay vì SPAN?</li>
+<li>Load balancer L4 và L7 khác nhau thế nào khi một backend chậm?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>M03 (switching, VLAN), M05 (routing), M08 (firewall).</p>
+
+</body>
+</html>

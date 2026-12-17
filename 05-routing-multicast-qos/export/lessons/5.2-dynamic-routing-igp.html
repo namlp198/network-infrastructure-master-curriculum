@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 5.2 — Dynamic routing — IGP</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-52--dynamic-routing--igp">Bài 5.2 — Dynamic routing — IGP</h1>
+<blockquote>
+<p><strong>Module:</strong> M05 · <strong>Thời lượng gợi ý:</strong> 1 tuần
+<strong>Tham chiếu giáo trình:</strong> <a href="../../../CURRICULUM.md">CURRICULUM.md</a>, mục 5.2 · <strong>Lab:</strong> <a href="../labs/LAB-05-02.html">LAB-05-02</a>, <a href="../labs/LAB-05-03.html">LAB-05-03</a></p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Static route không tự sửa khi mạng đổi. IGP để router tự học và tự hội tụ.</p>
+<h2 id="2-mục-tiêu-học-tập">2. Mục tiêu học tập</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Phân biệt distance vector và link-state.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích LSDB, SPF, area, DR/BDR, cost.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Chẩn đoán adjacency không lên.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="disabled" type="checkbox"> Giải thích BFD.</li>
+</ul>
+<h2 id="3-kiến-thức-tiên-quyết">3. Kiến thức tiên quyết</h2>
+<p><a href="5.1-routing-fundamentals.html">Bài 5.1</a>.</p>
+<h2 id="4-lý-thuyết">4. Lý thuyết</h2>
+<p><strong>Distance vector</strong> (RIP): nghe khoảng cách từ láng giềng, hội tụ chậm. <strong>Link-state</strong> (OSPF, IS-IS): mỗi router quảng bá link của mình, mọi router có cùng LSDB rồi chạy Dijkstra. EIGRP là distance vector nâng cao.</p>
+<p><strong>OSPF:</strong> v2 cho IPv4, v3 cho IPv6 (chạy trên link-local). Router ID 32 bit. Area 0 là backbone; area khác nối qua ABR, giúp thu nhỏ LSDB và tóm tắt tuyến.</p>
+<p>Trạng thái: <code>Down → Init → 2-Way → ExStart → Exchange → Loading → Full</code>. Trên mạng broadcast, hai router không phải DR/BDR dừng ở <code>2-Way</code> với nhau: bình thường.</p>
+<p>Điều kiện lên adjacency: cùng subnet và area, cùng hello/dead, cùng cờ area, cùng authentication, Router ID khác nhau; <strong>MTU</strong> lệch thì kẹt ở <code>ExStart/Exchange</code>. Network type hai đầu nên giống nhau.</p>
+<p><strong>DR/BDR</strong> giảm số adjacency trên LAN nhiều router. Link chỉ có hai router: đặt <code>point-to-point</code> để bỏ bầu chọn và bỏ Network LSA.</p>
+<p><strong>Cost</strong> = reference bandwidth / bandwidth. Mặc định 100 Mbit/s khiến mọi link từ 100M trở lên đều cost 1; chỉnh đồng nhất trên mọi router. <strong>Passive interface:</strong> quảng bá prefix nhưng không gửi hello. <strong>Redistribution</strong> hai chiều dễ gây loop; dùng tag và lọc.</p>
+<p><strong>BFD</strong> (RFC 5880): hello nhẹ, chu kỳ mili giây, chỉ để phát hiện đứt; báo cho OSPF/BGP/static/VRRP. Thời gian phát hiện ≈ interval × multiplier (ví dụ 100 ms × 3). Có ích nhất khi link <strong>vẫn up</strong> mà không chuyển được gói (qua switch trung gian); interval quá nhỏ trên CPU bận gây báo giả.</p>
+<h2 id="5-topology-và-luồng-gói-tin">5. Topology và luồng gói tin</h2>
+<pre><code>r1 ──── r3       r1 chết đường trực tiếp:
+ └─ r2 ─┘        phát hiện → LSA mới → SPF → cài route qua r2
+</code></pre>
+<h2 id="6-lệnh-frr">6. Lệnh (FRR)</h2>
+<pre><code>router ospf
+ ospf router-id 10.51.255.1
+ auto-cost reference-bandwidth 100000
+ passive-interface lan
+ network 10.51.0.0/16 area 0
+interface to3
+ ip ospf network point-to-point
+ ip ospf bfd
+show ip ospf neighbor
+show ip ospf database
+show bfd peers
+</code></pre>
+<h2 id="7-cân-nhắc-theo-track">7. Cân nhắc theo track</h2>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Điểm khác biệt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enterprise</td>
+<td>Thiết kế area và summary trước.</td>
+</tr>
+<tr>
+<td>Robotics</td>
+<td>Hiếm khi chạy IGP trên robot; gặp ở mạng nhà xưởng.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-chế-độ-lỗi">8. Chế độ lỗi</h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không thấy láng giềng</td>
+<td>passive, area, firewall (IP protocol 89)</td>
+</tr>
+<tr>
+<td>Kẹt <code>ExStart</code></td>
+<td>MTU</td>
+</tr>
+<tr>
+<td>Đường chọn kỳ lạ</td>
+<td>reference bandwidth không đồng nhất</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-tóm-tắt-và-câu-hỏi">9. Tóm tắt và câu hỏi</h2>
+<ol>
+<li>Thời gian mất gói gồm những pha nào?</li>
+<li>Khi nào rút cáp được phát hiện ngay mà không cần BFD?</li>
+<li>Vì sao OSPFv3 dùng link-local làm next-hop?</li>
+</ol>
+<h2 id="10-đọc-thêm">10. Đọc thêm</h2>
+<p>RFC 2328, RFC 5340, RFC 5880.</p>
+
+</body>
+</html>
